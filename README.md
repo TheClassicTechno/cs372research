@@ -1,7 +1,41 @@
-# CS372 Research Project: Multi-Agent Debate for Explainable Trading
+# Do Reasoning-Quality Metrics Predict Better Decisions?
 
-Juli Huang, Alanood Alrassan, Deveen Harischandra, Theodore Wu, Veljko Skarich, Matthew Hayes  
-Department of Engineering, Stanford University
+**Verifying Multi-Agent Debate Against External Market Outcomes**
+Juli Huang (first author), Alanood Alrassan, Deveen Harischandra, Theodore Wu, Veljko Skarich, Matthew Hayes · Stanford University
+NeurIPS 2026 workshop *Verify-Agents: Who Verifies the Agents?* · Paper source: [`neuripsworkshoppaper.tex`](neuripsworkshoppaper.tex)
+
+## Research question
+
+Multi-agent LLM systems often use structured debate and are often judged by internal
+reasoning-quality rubrics and consensus measures. Do those scores predict better decisions? Most
+benchmarks cannot answer this, because they have no external outcome to check against. Simulated
+portfolio allocation provides one: the full reasoning trace of every run can be compared with realized
+return, Sharpe ratio and drawdown.
+
+## Setup
+
+- **Agents:** specialist LLM agents (macro, value, risk, technical and others).
+- **Conditions:** single agent, independent ensemble, and multi-round debate (propose, critique,
+  revise, judge), built with LangGraph.
+- **Scoring:** reasoning is scored with a CRIT-style four-pillar rubric; consensus is measured as
+  Jensen–Shannon divergence between agents' portfolios.
+- **Scale:** 210 runs on 35 reused scenarios.
+
+## Main results
+
+- **No link between reasoning scores and outcomes.** Sharpe has pooled r = +0.07 (scenario-clustered
+  95% CI −0.13 to 0.25) and within-scenario r = −0.02.
+- **The scores do respond to prompting.** Structured prompting raises them substantially
+  (Cohen's d ≈ 2.0).
+- **Debate rarely beats the simple baseline.** Debate portfolios beat equal weighting in only 33% of
+  runs.
+- **Limiting consensus collapse helped.** A divergence-collapse trigger improved Sharpe by +0.14
+  (p = 0.028). An intervention that repaired causal-reasoning scores slightly hurt performance.
+- **The mechanism is not isolated.** The trigger also limited how much agents revised, so disagreement
+  preservation cannot be singled out as the cause.
+
+**Takeaway:** internal reasoning proxies should be validated against external outcomes before they are
+treated as evidence of decision quality.
 
 ---
 
