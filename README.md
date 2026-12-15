@@ -5,7 +5,7 @@ Juli Huang, Alanood Alrassan, Deveen Harischandra, Theodore Wu, Veljko Skarich, 
 (Stanford University). *Verify-Agents: Who Verifies the Agents?* workshop, NeurIPS 2026.
 
 [Paper (PDF)](neuripsworkshoppaper.pdf) ·
-[Poster (PDF)](https://github.com/TheClassicTechno/cs372research/blob/camera-ready/neurips_poster_template_for_agentic_financial_one/poster.pdf) ·
+[Poster (PDF)](neurips_poster_template_for_agentic_financial_one/poster.pdf) ·
 [Claim → evidence map](claim_evidence_map.md) · [Per-run data](analysis/rq1/per_run_results.csv)
 
 Multi-agent LLM systems are often judged by internal reasoning-quality rubrics and consensus
@@ -15,11 +15,7 @@ return, Sharpe, drawdown). Specialist LLM agents run as a single agent, as an in
 and in multi-round debate, scored with a CRIT-style four-pillar rubric and Jensen–Shannon portfolio
 divergence.
 
-![System design: simulation pipeline, multi-agent debate structure, and data generation pipeline](https://raw.githubusercontent.com/TheClassicTechno/cs372research/camera-ready/assets/system_design.png)
-
-> **Camera-ready code.** The final paper version, the poster, the fresh CRIT re-scoring
-> (`analysis/task1_camera_ready/`) and the figures are on the
-> [`camera-ready`](https://github.com/TheClassicTechno/cs372research/tree/camera-ready) branch.
+![System design: simulation pipeline, multi-agent debate structure, and data generation pipeline](assets/system_design.png)
 
 ## News
 
@@ -42,7 +38,7 @@ In the prompt comparisons against the single-agent baseline, every return differ
 measured run-to-run noise floor (±0.31 pp over 35 paired scenarios). Across configurations the
 clearest benefits concern risk and risk-adjusted performance, not consistent alpha.
 
-![CRIT score vs. Sharpe ratio, pooled and within scenario](https://raw.githubusercontent.com/TheClassicTechno/cs372research/camera-ready/assets/crit_vs_sharpe.png)
+![CRIT score vs. Sharpe ratio, pooled and within scenario](assets/crit_vs_sharpe.png)
 
 ## Quickstart
 
