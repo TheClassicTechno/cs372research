@@ -8,12 +8,9 @@ Juli Huang, Alanood Alrassan, Deveen Harischandra, Theodore Wu, Veljko Skarich, 
 [Poster (PDF)](neurips_poster_template_for_agentic_financial_one/poster.pdf) ·
 [Claim → evidence map](claim_evidence_map.md) · [Per-run data](analysis/rq1/per_run_results.csv)
 
-Multi-agent LLM systems are often judged by internal reasoning-quality rubrics and consensus
-measures. We test whether those proxies predict better *decisions*, using simulated portfolio
-allocation as a testbed: every reasoning trace can be checked against an objective outcome (realized
-return, Sharpe, drawdown). Specialist LLM agents run as a single agent, as an independent ensemble,
-and in multi-round debate, scored with a CRIT-style four-pillar rubric and Jensen–Shannon portfolio
-divergence.
+**Do higher reasoning scores predict better portfolios?** Across 210 runs on 35 simulated scenarios, we found no detectable association between CRIT scores and Sharpe ratios (pooled *r* = 0.07, scenario-clustered 95% CI −0.13 to 0.25).
+
+We compared single agents, independent ensembles and multi-round debate. The [findings](#findings) separate reasoning quality, agreement among agents and realized returns. To check the reported numbers, see the [table verification script](analysis/verify_paper_tables.py).
 
 ![System design: simulation pipeline, multi-agent debate structure, and data generation pipeline](assets/system_design.png)
 
