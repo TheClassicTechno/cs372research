@@ -1,0 +1,9 @@
+Proposed follow-up for A7, before new runs
+
+Use all 35 scenario IDs in the archived panel. Freeze the model build, two roles, evidence, seeds, judge, prompts, collapse threshold, number of calls and scoring code before any new outcomes. Record the exact configuration and hashes. Treat the original A7 comparison as exploratory.
+
+Save one common proposal and initial revision per scenario and seed. Measure the collapse indicator on those saved proposals and revisions before assigning any arm. Every arm receives one extra revision with the same token limit. When the trigger is off use a neutral recheck. When it is on, add the disagreement instruction only if the frozen indicator fired. Cross this rule with a cap of at most two tickers and five percentage points each. Apply the cap independently of the trigger. Log compliance and never drop failed revisions based on outcomes.
+
+The four arms are neutral, cap alone, trigger alone and both. This tests the content of a retry at equal budget. It does not estimate an adaptive policy's savings from skipping retries. Retain a no-retry reference as a separate descriptive comparison.
+
+The primary contrast is combined minus cap alone in Sharpe, averaged across seeds within scenario and then equally across all scenarios, including cases without a trigger. Report a paired 95% interval resampling scenarios 10,000 times with seed 20261218. Repeat by quarter as a sensitivity analysis. Secondary contrasts are trigger alone minus neutral, cap alone minus neutral, and the difference of the two trigger effects. Adjust the three secondary tests by Holm. Report trigger counts, missing cells, cap adherence and retry costs. If any paired outcome is missing, report coverage and withhold the complete-panel estimate until recovery. Report any deviations separately.
