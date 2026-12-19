@@ -70,7 +70,8 @@ Under A7, the Sharpe ratio rose in 24 of 35 scenarios, with a mean change of $+0
 The A7 retry combined a prompt about convergence with a cap on allocation changes. A cap could reduce exposure to a poor revision even if the disagreement prompt had no effect. The observed comparison cannot distinguish these explanations.
 
 \paragraph{Separate historical comparison.}
-An earlier prompting comparison recorded mean scores of 0.72 and 0.84. Its original scoring logs are unavailable. We exclude it from the panel and draw no inference about learning or prediction from that contrast.
+% Source: archive_replay.json and analysis/archive_replay.py
+We recovered all 490 individual reasoning scores from the saved rubric responses. All 210 runs used enriched agent profiles, including the intervention baselines. The archive therefore cannot reproduce the earlier comparison of base and enriched prompts. We exclude that comparison.
 
 \section{Limits and next test}
 These results concern a small historical panel with repeated conditions. The same prices enter several scenarios, and a quarter of realized returns is a noisy measure of the quality of a decision. Testing on masked identifiers or later data would help assess familiarity with historical events. We have not performed that test.
