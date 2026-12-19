@@ -19,7 +19,7 @@ A Matched Analysis of Multi-Agent Debate}
 \printAffiliationsAndNotice{}
 % Source: analysis/rq1/per_run_results.csv, analysis/rq1/rq1_clustered_stats.json, analysis/test_review_replay.py, icml2027/quarter_sensitivity.json
 \begin{abstract}
-If two groups of agents face the same portfolio decision, does the group with the stronger reasoning score earn a higher risk-adjusted return? We analyze 210 portfolio decisions in 35 historical scenarios, each observed under six conditions. The correlation between the group reasoning score and the Sharpe ratio was 0.07 across runs and $-0.02$ within scenarios (95\% interval $[-0.16,0.12]$). Both estimates are imprecise. A two-agent intervention that prompted another revision when portfolios converged also limited the size of the revision. The comparison cannot separate the effect of the prompt from that of the cap. In this panel, the score gave little guidance about which portfolio would perform better.
+If two groups of agents face the same portfolio decision, does the group with the stronger reasoning score earn a higher risk-adjusted return? We analyze 210 portfolio decisions in 35 historical scenarios, each observed under six conditions. The correlation between the group reasoning score and the Sharpe ratio was 0.07 across runs and $-0.02$ within scenarios (95\% interval $[-0.16,0.12]$). Both estimates are imprecise. A two-agent intervention that prompted another revision when portfolios converged also limited the size of the revision. A separate two-provider experiment held the cap fixed and found little average change from adding the conditional prompt. In this panel, the score gave little guidance about which portfolio would perform better.
 \end{abstract}
 
 \section{Introduction}
@@ -73,18 +73,47 @@ The A7 retry combined a prompt about convergence with a cap on allocation change
 % Source: archive_replay.json and analysis/archive_replay.py
 We recovered all 490 individual reasoning scores from the saved rubric responses. All 210 runs used enriched agent profiles, including the intervention baselines. The archive therefore cannot reproduce the earlier comparison of base and enriched prompts. We exclude that comparison.
 
-\section{Limits and next test}
-These results concern a small historical panel with repeated conditions. The same prices enter several scenarios, and a quarter of realized returns is a noisy measure of the quality of a decision. Testing on masked identifiers or later data would help assess familiarity with historical events. We have not performed that test.
+\section{A new controlled comparison}
 
-A direct test of the retry mechanism would reuse the same initial debate and allow one more revision in every arm. We would independently vary the convergence prompt and the allocation cap. Our proposed primary comparison holds the cap fixed and measures the added effect of the prompt across all scenarios. No results from this proposed experiment enter the estimates above.
+Does an extra warning about convergence change the decision when both groups already face the same revision limit? We tested this separately from the archive. We used Claude Haiku 5.5 and Gemini 2.5 Flash-Lite on the same 35 scenarios, once per provider. Each model played both roles. A macro analyst and a technical analyst each proposed a portfolio, then saw the other's proposal and revised their own.
+
+\paragraph{Profiles and outcomes.}
+We used the standard and intense enriched role descriptions and contracts from the repository. We shortened each memo to a common opening and the first 1,500 characters of each available asset block. One technology memo lacked data for two eligible names, which we omitted from the choices. We combined critique and revision and requested integer percentages. We checked asset names, nonnegative weights and totals. We retained portfolios outside the requested two-to-five asset range. Five provider--scenario records needed additional format attempts after the first two tries.
+
+We averaged the two agents' weights. We simulated fractional buy-and-hold positions from the first trading day's close through quarter end, with zero interest on cash and no transaction costs. We divided the mean daily return by its sample standard deviation and multiplied by $\sqrt{252}$. These choices differ from the archive's execution and scoring conventions. Each provider also graded the other's two revised explanations, without profile labels or realized returns, awarding a point each for evidence, mechanism and downside risk. This exploratory three-point rubric differs from CRIT.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Paired difference & Claude & Gemini\\
+\midrule
+Enriched minus standard, Sharpe & $+0.529$ & $-0.064$\\
+Enriched minus standard, rating & $-0.100$ & $-0.100$\\
+Warning plus cap minus cap, Sharpe & $+0.005$ & $-0.005$\\
+Cap minus neutral, Sharpe & $+0.004$ & $-0.042$\\
+\bottomrule
+\end{tabular}
+\caption{New comparisons across 35 scenarios. The profile contrasts use the first revisions. The retry contrasts start from the same enriched debate within each scenario and provider.}
+\end{table}
+
+For Claude, the mean Sharpe difference between profiles was positive even when we gave each of the 12 quarters equal weight ($+0.499$, 95\% bootstrap interval $[0.154,0.872]$). For Gemini the quarter-weighted estimate was $-0.112$ $[-0.466,0.145]$. Both rating intervals included zero. A result on one historical panel with one draw per cell gives little basis for choosing a trading strategy.
+
+\paragraph{Separating the two instructions.}
+We branched each enriched debate into four retries. All received a neutral recheck. We independently added a revision limit and a warning when base-two Jensen--Shannon divergence between the two allocations started at or above 0.10 and fell by more than 20\%. This happened in 3 Claude and 7 Gemini scenarios. The limit allowed changes to at most two positions, each by at most five percentage points relative to the original proposal. We retained noncompliant revisions. Under the cap alone, 60 of 70 Claude and 18 of 70 Gemini revisions met the limit.
+
+The primary contrast adds the conditional warning to the cap. The paired 95\% intervals from 10,000 scenario resamples were $[-0.010,0.021]$ for Claude and $[-0.021,0.005]$ for Gemini. With few triggers and uneven adherence, this estimates the effect of assigning the instruction across the panel. It does not establish equivalence or measure an enforced trading limit.
+
+\paragraph{Can the agents still identify masked companies?}
+We drew one available company per scenario, removed explicit identifiers from its evidence and offered the shuffled candidate list. Even after masking additional product names, Claude identified 35 of 35 and Gemini 32 of 35. Uniform guessing would yield 5.49 in expectation. Recognizable evidence can survive string replacement. This test cannot determine whether a model knew later returns.
 
 \section{Conclusion}
-Within a scenario, higher reasoning scores gave little guidance about which allocation would perform better. The intervals still allow modest associations in either direction. To evaluate a policy that triggers a retry, we need to measure the resulting decisions and isolate the effect of the revision cap.
+Within a scenario, higher reasoning scores gave little guidance about which allocation would perform better. The intervals still allow modest associations in either direction. In the new experiment, adding a conditional warning to the cap produced small average changes with intervals spanning zero.
 
 \section*{Impact Statement}
 Treating an automated reasoning score as proof of good decisions could encourage reliance on untested policies. The historical simulation does not establish performance in live markets.
 \section*{AI Disclosure Statement}
-We used OpenAI Codex to draft and edit this analysis, check the reported statistics against saved runs and implement the quarter bootstrap that retains within-scenario centering.
+We used OpenAI Codex to draft and edit this analysis, check the reported statistics against saved runs and implement the quarter bootstrap that retains within-scenario centering. Codex also helped implement, run and describe the follow-up experiments.
 \bibliography{refs}
 \bibliographystyle{icml2027}
 \end{document}
