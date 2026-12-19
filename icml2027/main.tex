@@ -17,31 +17,34 @@ A Matched Analysis of Multi-Agent Debate}
 \vskip 0.3in
 ]
 \printAffiliationsAndNotice{}
+% Source: analysis/rq1/per_run_results.csv, analysis/rq1/rq1_clustered_stats.json, analysis/test_review_replay.py, icml2027/quarter_sensitivity.json
 \begin{abstract}
-A debate evaluator can reward a well-supported argument even when the resulting decision turns out poorly. We ask whether its scores track outcomes when agents face the same decision. We analyze 210 portfolio decisions in 35 historical scenarios, each observed under six conditions. The correlation between the group reasoning score and the Sharpe ratio was 0.07 across runs and $-0.02$ within scenarios (95\% interval $[-0.16,0.12]$). Both estimates are imprecise. A two-agent intervention that prompted another revision when portfolios converged also limited the size of the revision. Its estimated gain cannot tell us which change mattered. These results limit what a reasoning score alone can establish about decision quality.
+If two groups of agents face the same portfolio decision, does the group with the stronger reasoning score earn a higher risk-adjusted return? We analyze 210 portfolio decisions in 35 historical scenarios, each observed under six conditions. The correlation between the group reasoning score and the Sharpe ratio was 0.07 across runs and $-0.02$ within scenarios (95\% interval $[-0.16,0.12]$). Both estimates are imprecise. A two-agent intervention that prompted another revision when portfolios converged also limited the size of the revision. The comparison cannot separate the effect of the prompt from that of the cap. In this panel, the score gave little guidance about which portfolio would perform better.
 \end{abstract}
 
 \section{Introduction}
 Two agents can disagree about an economic forecast yet propose almost identical allocations. They can also agree on the evidence while drawing different conclusions about risk. A score for the reasoning in a debate need not distinguish these cases. To use it to choose between policies, we need to know whether a higher score tends to accompany a better decision under the same conditions.
 
-Debate provides a way to revise an answer in response to another model's critique \citep{du2023multidebate}. In simulated markets, agents can divide the work among specialists \citep{xiao2025tradingagentsmultiagentsllmfinancial}. This setting gives us an outcome recorded after the agents act. It also introduces noise. A position can lose money after a sound decision. We therefore study association with a realized outcome and avoid treating that outcome as a label for reasoning correctness.
+Debate provides a way to revise an answer in response to another model's critique \citep{du2023multidebate}. In simulated markets, agents can divide the work among specialists \citep{xiao2025tradingagentsmultiagentsllmfinancial}. Portfolios give us an outcome we can measure after the debate. Even a sound investment can lose money, so we ask how well the score tracks returns and leave the correctness of individual arguments open.
 
-We ask two questions. How does the score--outcome association change when we compare runs of the same scenario? When an intervention changes both the debate and the permitted size of a revision, what can the paired comparison establish?
+Our first comparison holds the market scenario fixed. How closely do differences in reasoning scores track differences in performance? Our second comparison pairs each intervention with its own baseline. How often does a retry improve the portfolio's Sharpe ratio?
 
 \section{Decisions and evaluation}
-Agents receive a scenario memo with evidence identifiers. They propose allocations, critique other proposals and revise their own. The portfolio can include cash. The simulation uses whole shares and tracks positions through the decision quarter with daily prices. Six conditions share each scenario's realized prices. The panel covers 12 distinct quarters between 2021Q4 and 2025Q3.
+% Source: analysis/rq1/per_run_results.csv, analysis/rq1/rq1_clustered_stats.json, analysis/test_review_replay.py, icml2027/quarter_sensitivity.json
+Agents receive a scenario memo with evidence identifiers. They propose allocations, critique other proposals and revise their own. The portfolio can include cash. Agents allocate whole shares at the start of the quarter using evidence from the preceding quarter. We track the portfolio daily through the decision quarter and compare both total return and the Sharpe ratio, which expresses excess return per unit of volatility. Six conditions share each scenario's realized prices. The panel covers 12 distinct quarters between 2021Q4 and 2025Q3.
 
 The CRIT evaluator scores arguments along four dimensions following the reasoning audit approach \citep{raudit}. These concern logical validity, evidential support, consideration of alternatives and causal alignment. We average the four scores for each agent and average over agents to obtain $\bar\rho$. The evaluator does not receive the subsequent market outcomes. Withholding those outcomes from the prompt cannot rule out familiarity with historical events from training.
 
 Each intervention has a baseline and a treatment. A7 uses macro and technical agents. A8 adds a risk specialist. Both monitor the change in Jensen--Shannon divergence between proposed and revised allocations. When the ratio of revised to initial divergence falls below the configured threshold, the agents receive role-specific prompts to revise again. A10 instead targets causal alignment scores below 0.75. The interventions differ in more than the quantity monitored, so we compare each with its own baseline.
 
 \section{Estimating the association}
-The pooled Pearson correlation includes differences between easy and difficult scenarios. To compare configurations within a scenario $s$, we subtract its six-run mean from both the score and the outcome. We correlate the two residuals across runs. We also pair each treatment with its own baseline and correlate the score changes with the outcome changes. Each scenario then contributes three pairs.
+Some market conditions favor many portfolios at once. A pooled Pearson correlation can therefore reflect differences between scenarios even when the score tells us little about competing portfolios in the same market. To compare configurations within a scenario $s$, we subtract its six-run mean from both the score and the outcome. We correlate the two residuals across runs. We also pair each treatment with its own baseline and correlate the score changes with the outcome changes. Each scenario then contributes three pairs.
 
 We resample entire scenarios with replacement for 10{,}000 draws and report percentile intervals. This preserves all conditions for each draw. Because scenarios in one quarter can share market shocks, we also resample the 12 quarters while keeping the centering within each scenario. The intervals are approximate, especially with so few quarters.
 
 \begin{table}[t]
 \centering\small
+% Source: analysis/rq1/per_run_results.csv, analysis/rq1/rq1_clustered_stats.json, analysis/test_review_replay.py, icml2027/quarter_sensitivity.json
 \caption{Correlation of reasoning scores with outcomes. Brackets give scenario bootstrap 95\% intervals. The first two rows use 210 runs and the third uses 105 differences.}
 \begin{tabular}{@{}lcc@{}}
 \toprule
@@ -57,10 +60,12 @@ Paired changes & $-0.02\,[-0.22,0.18]$ & $0.01\,[-0.19,0.21]$\\
 
 \section{Results}
 \paragraph{Do the scores track the outcome?}
+% Source: analysis/rq1/per_run_results.csv, analysis/rq1/rq1_clustered_stats.json, analysis/test_review_replay.py, icml2027/quarter_sensitivity.json
 The pooled correlation with Sharpe is small and positive. It moves close to zero after centering by scenario (Table~\ref{tab:panel}). Resampling quarters gives a within-scenario interval of $[-0.18,0.10]$. Allowing separate intercepts for the six conditions in addition to the scenario intercepts gives $r=-0.013$ with a scenario interval of $[-0.15,0.13]$. These estimates allow associations of either sign. They do not establish equivalence to zero.
 
 \paragraph{What changed after a retry?}
-A7 raised mean Sharpe by 0.143 and improved it in 24 of 35 scenarios. The paired $t$ statistic was 2.30 (unadjusted $p=0.028$). This misses the Bonferroni threshold of $0.05/3$ even if we restrict attention to three Sharpe comparisons. A8 and A10 had mean changes of $+0.044$ and $-0.089$, respectively. The smaller A8 estimate alone cannot establish that a third agent reduced the effect.
+% Source: analysis/rq1/per_run_results.csv, analysis/rq1/rq1_clustered_stats.json, analysis/test_review_replay.py, icml2027/quarter_sensitivity.json
+Under A7, the Sharpe ratio rose in 24 of 35 scenarios, with a mean change of $+0.143$ across all scenarios. The paired $t$ statistic was 2.30 (unadjusted $p=0.028$). This misses the Bonferroni threshold of $0.05/3$ even if we restrict attention to three Sharpe comparisons. Under A8, Sharpe rose in 20 of 35 scenarios (mean change $+0.044$). Under A10 it rose in 15 of 35 (mean change $-0.089$). The difference between the A7 and A8 estimates alone cannot tell us whether adding a third agent changed the effect.
 
 The A7 retry combined a prompt about convergence with a cap on allocation changes. A cap could reduce exposure to a poor revision even if the disagreement prompt had no effect. The observed comparison cannot distinguish these explanations.
 
@@ -73,12 +78,12 @@ These results concern a small historical panel with repeated conditions. The sam
 A direct test of the retry mechanism would reuse the same initial debate and allow one more revision in every arm. We would independently vary the convergence prompt and the allocation cap. Our proposed primary comparison holds the cap fixed and measures the added effect of the prompt across all scenarios. No results from this proposed experiment enter the estimates above.
 
 \section{Conclusion}
-Within a scenario, higher reasoning scores gave little guidance about which allocation would perform better. The estimates remain too imprecise to rule out modest associations. A decision system that uses the score to select an intervention needs a separate test of its downstream outcomes.
+Within a scenario, higher reasoning scores gave little guidance about which allocation would perform better. The intervals still allow modest associations in either direction. To evaluate a policy that triggers a retry, we need to measure the resulting decisions and isolate the effect of the revision cap.
 
 \section*{Impact Statement}
 Treating an automated reasoning score as proof of good decisions could encourage reliance on untested policies. The historical simulation does not establish performance in live markets.
 \section*{AI Disclosure Statement}
-AI assistants helped draft and edit this analysis and write code to check the stored results.
+We used OpenAI Codex to draft and edit this analysis, check the reported statistics against saved runs and implement the quarter bootstrap that retains within-scenario centering.
 \bibliography{refs}
 \bibliographystyle{icml2027}
 \end{document}
