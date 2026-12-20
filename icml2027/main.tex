@@ -3,11 +3,14 @@
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 \usepackage{icml2027}
 \usepackage{amsmath,amssymb}
-\icmltitlerunning{Do reasoning scores predict better decisions?}
+\icmltitlerunning{Can a reasoning rubric select a better portfolio?}
+\usepackage{listings,xcolor}
+\definecolor{promptbg}{gray}{0.97}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false}
 \begin{document}
 \twocolumn[
-\icmltitle{Do Reasoning Scores Predict Better Decisions?\\
-A Matched Analysis of Multi-Agent Debate}
+\icmltitle{Can a Reasoning Rubric Select a Better Portfolio?\texorpdfstring{\\}{ }
+Scoring and Revising Multi-Agent Debates}
 \begin{icmlauthorlist}
 \icmlauthor{Anonymous Authors}{anon}
 \end{icmlauthorlist}
@@ -17,34 +20,103 @@ A Matched Analysis of Multi-Agent Debate}
 \vskip 0.3in
 ]
 \printAffiliationsAndNotice{}
-% Source: analysis/rq1/per_run_results.csv, analysis/rq1/rq1_clustered_stats.json, analysis/test_review_replay.py, icml2027/quarter_sensitivity.json
 \begin{abstract}
-If two groups of agents face the same portfolio decision, does the group with the stronger reasoning score earn a higher risk-adjusted return? We analyze 210 portfolio decisions in 35 historical scenarios, each observed under six conditions. The correlation between the group reasoning score and the Sharpe ratio was 0.07 across runs and $-0.02$ within scenarios (95\% interval $[-0.16,0.12]$). Both estimates are imprecise. A two-agent intervention that prompted another revision when portfolios converged also limited the size of the revision. A separate two-provider experiment held the cap fixed and found little average change from adding the conditional prompt. In this panel, the score gave little guidance about which portfolio would perform better.
+Can an evaluator that reads a debate help select a portfolio before the outcome is known? We compare six decisions in each of 35 historical market scenarios. Within scenarios, reasoning scores correlated weakly with subsequent Sharpe ratios ($r=-0.02$, 95\% bootstrap interval $[-0.16,0.12]$). The highest-scoring choice beat the mean Sharpe of the six alternatives in 14 scenarios. When the same evaluator scored the debates again, the top set changed in 18 scenarios. We also tested whether a warning about premature agreement improves revisions when agents already face a limit on allocation changes. In a separate experiment with two model providers, the warning rarely appeared and average differences were small. The results give little support for selecting portfolios by this rubric and leave open how agents respond when a warning actually appears.
 \end{abstract}
 
 \section{Introduction}
-Two agents can disagree about an economic forecast yet propose almost identical allocations. They can also agree on the evidence while drawing different conclusions about risk. A score for the reasoning in a debate need not distinguish these cases. To use it to choose between policies, we need to know whether a higher score tends to accompany a better decision under the same conditions.
+Suppose six teams read the same market briefing. Each recommends an allocation and explains what could go wrong. An evaluator checks the evidence behind each recommendation, how the team handled objections and whether its causal claims follow from the briefing. A reviewer now has six scores and must pick one portfolio. How much does the ranking help?
 
-Debate provides a way to revise an answer in response to another model's critique \citep{du2023multidebate}. In simulated markets, agents can divide the work among specialists \citep{xiao2025tradingagentsmultiagentsllmfinancial}. Portfolios give us an outcome we can measure after the debate. Even a sound investment can lose money, so we ask how well the score tracks returns and leave the correctness of individual arguments open.
+The distinction between auditing an argument and choosing an action matters whenever a system uses feedback to decide which answer to keep. A team might give a careful account of rising interest rates but place too much weight on one stock. Another might give a thin explanation for an allocation that gains because of unexpected news. A subsequent return measures the consequence of the decision in one market. It cannot settle which interest-rate argument was sound.
 
-Our first comparison holds the market scenario fixed. How closely do differences in reasoning scores track differences in performance? Our second comparison pairs each intervention with its own baseline. How often does a retry improve the portfolio's Sharpe ratio?
+We study this distinction using 210 debates about quarterly portfolios. In each scenario, six teams face the same opportunities and the same subsequent prices. This structure lets us ask whether scores distinguish alternatives available at the time of choice. We also have a second evaluation of the same debates. That gives a way to check whether the evaluator selects the same portfolios twice, even if its average score barely moves.
 
-\section{Decisions and evaluation}
-% Source: analysis/rq1/per_run_results.csv, analysis/rq1/rq1_clustered_stats.json, analysis/test_review_replay.py, icml2027/quarter_sensitivity.json
-Agents receive a scenario memo with evidence identifiers. They propose allocations, critique other proposals and revise their own. The portfolio can include cash. Agents allocate whole shares at the start of the quarter using evidence from the preceding quarter. We track the portfolio daily through the decision quarter and compare both total return and the Sharpe ratio, which expresses excess return per unit of volatility. Six conditions share each scenario's realized prices. The panel covers 12 distinct quarters between 2021Q4 and 2025Q3.
+A second use of feedback is to change a decision before executing it. In the original debates, a sharp fall in disagreement could prompt agents to reconsider their positions. The same message limited how much they could trade. Either instruction might matter. We therefore ran a separate experiment in which the agents always got another chance to revise. We varied the two instructions independently.
 
-The CRIT evaluator scores arguments along four dimensions following the reasoning audit approach \citep{raudit}. These concern logical validity, evidential support, consideration of alternatives and causal alignment. We average the four scores for each agent and average over agents to obtain $\bar\rho$. The evaluator does not receive the subsequent market outcomes. Withholding those outcomes from the prompt cannot rule out familiarity with historical events from training.
+We ask three questions.
+\begin{enumerate}
+\item How closely do scores track outcomes among portfolios facing the same market?
+\item How much does choosing the highest score change the outcome relative to a uniform choice, and how stable is that decision under rescoring?
+\item What does a conditional warning about agreement add when the revision limit is held fixed?
+\end{enumerate}
+The first question concerns association. The second examines a concrete selection rule that could succeed even with weak linear association. The third tests an intervention.
 
-Each intervention has a baseline and a treatment. A7 uses macro and technical agents. A8 adds a risk specialist. Both monitor the change in Jensen--Shannon divergence between proposed and revised allocations. When the ratio of revised to initial divergence falls below the configured threshold, the agents receive role-specific prompts to revise again. A10 instead targets causal alignment scores below 0.75. The interventions differ in more than the quantity monitored, so we compare each with its own baseline.
+\section{Related work}
+\paragraph{What debate adds to aggregation.}
+In multi-agent debate, several model instances exchange answers and critique one another before a final decision \citep{du2023multidebate}. Sampling several reasoning paths can also improve answers without interaction \citep{wang2022consistency}. Across seven language benchmarks, \citet{choi2025vote} attributed much of the gain from debate to voting. In a portfolio, two agents can agree on a stock but disagree sharply about exposure. Averaging their weights, asking a judge to synthesize an allocation and selecting a single outcome by score are distinct decision rules. We evaluate the last rule on fixed outcomes and evaluate individual agents separately to check what synthesis might obscure.
 
-\section{Estimating the association}
-Some market conditions favor many portfolios at once. A pooled Pearson correlation can therefore reflect differences between scenarios even when the score tells us little about competing portfolios in the same market. To compare configurations within a scenario $s$, we subtract its six-run mean from both the score and the outcome. We correlate the two residuals across runs. We also pair each treatment with its own baseline and correlate the score changes with the outcome changes. Each scenario then contributes three pairs.
+\paragraph{What a reasoning audit measures.}
+Socratic prompting asks a model to examine the steps behind an answer \citep{chang2023promptinglargelanguagemodels}. RAudit evaluates reasoning without access to ground truth \citep{raudit}. We use an audit in this spirit. It rewards evidence and attention to alternatives. The rubric contains no term for the investor's objective, and it can reward an agent for discussing uncertainty even if that discussion leaves every weight unchanged. Holding the debate fixed during rescoring isolates variation in the evaluator from variation in the underlying allocations.
 
-We resample entire scenarios with replacement for 10{,}000 draws and report percentile intervals. This preserves all conditions for each draw. Because scenarios in one quarter can share market shocks, we also resample the 12 quarters while keeping the centering within each scenario. The intervals are approximate, especially with so few quarters.
+\paragraph{Markets as a test of decisions.}
+TradingAgents assigns specialized roles to models in a financial decision process \citep{xiao2025tradingagentsmultiagentsllmfinancial}. We use specialization to obtain multiple recommendations about a common decision. The historical setting makes the outcome observable but creates a risk that the model recognizes past events. \citet{glasserman2023bias} distinguish knowledge of later returns from the influence of familiar company names. \citet{lopez2025memorization} find that models can recover masked entities from context. We test that risk on the evidence our agents receive.
 
+\section{Six decisions in the same market}
+A scenario fixes a quarter, the eligible securities and a briefing based on the preceding quarter. Changing the portfolio while holding these inputs fixed gives a direct comparison under one realized sequence of prices.
+
+\subsection{From evidence to allocations}
+The 35 scenarios cover 12 distinct quarters from 2021Q4 through 2025Q3. The design emphasizes 2022, so market periods receive unequal weight. Briefings combine macroeconomic indicators, filings, price histories, news sentiment and earnings commentary \citep{SEC_EDGAR_API,yahoofinance,finnhub_api}. Each quantitative item has an identifier. An agent can cite a specific return series in a claim, state what would overturn the claim and link the claim to a position. Appendix~\ref{app:prompts} gives the templates and a sample memo.
+
+The debate graph \citep{langgraph} runs a single round. A macro strategist and a technical analyst each propose a portfolio, read criticism and revise their allocations. One configuration adds a risk specialist. A portfolio judge synthesizes the final revisions into one allocation. A separate evaluator scores the reasoning. The archived configurations specify GPT-5 mini for debate, a temperature setting of 0.3 and GPT-5 for the reasoning audit. We cannot establish identical sampling behavior across endpoints.
+
+Each run starts with \$100{,}000. A broker buys whole shares at the decision close and holds them through quarter end. The allocation may include an explicit cash position, and rounding purchases can leave additional cash. The historical simulator credits interest on cash. We use the stored annualized Sharpe ratio, which scales mean daily excess return by daily volatility, and total quarterly return in percent. The panel measures selection and sizing at the start of the quarter. It cannot measure how well agents time trades during the quarter.
+
+\subsection{Where the six portfolios come from}
+Each intervention has a separate baseline with the intervention disabled. This gives six alternatives per scenario, some with the same roles.
+\begin{itemize}
+\item \textbf{A7, two roles.} After revision, the system compares Jensen--Shannon divergence between allocations to its proposal value. When initial divergence is at least 0.10, a ratio below 0.8 can prompt both agents to reconsider whether they gave up independent evidence.
+\item \textbf{A8, three roles.} The same type of intervention applies to a team that also includes the risk specialist.
+\item \textbf{A10, two roles.} After the audit, an agent scoring below 0.75 for causal alignment receives targeted feedback. The agent revises again and the evaluator repeats the audit.
+\end{itemize}
+All three retry instructions allow changes to at most two weights by up to five percentage points each relative to the proposal. The simulator accepts allocations outside that limit. In A10 the score can itself cause a revision, so the final score is partly a product of the intervention.
+
+\paragraph{What the archive supports.}
+We verified 10{,}970 files against the archive manifest and reconstructed 490 role scores from the saved responses. All 210 runs used enriched profiles. Here, a baseline means that the retry intervention was off. We lack the evaluation records for a separate historical comparison with basic prompts. We exclude its reported score gain. Section~\ref{sec:controlled} describes a new comparison with different models and instructions.
+
+\section{Evaluating the score}
+A score might track performance across all six choices, or it might reliably put one good choice first. We examine both possibilities.
+
+\subsection{Association within scenarios}
+The CRIT evaluator reads each agent's argument without subsequent returns. It assigns scores in $[0,1]$ for logical validity, evidential support, consideration of alternatives and causal alignment. For $m$ agents with pillar scores $P_{ik}$, the group score is
+\[
+ \rho_i=\tfrac14\sum_{k=1}^4 P_{ik},
+ \qquad \bar\rho=\tfrac1m\sum_{i=1}^m\rho_i.
+\]
+We use the final saved score, including any retry. The proposals ask for evidence and falsifiers, which overlap with the rubric. A high score can therefore reflect adherence to the requested explanation format.
+
+Let $x_{sj}$ be the group score and $y_{sj}$ the outcome for scenario $s$ and configuration $j$. We subtract each scenario's six-run mean from each variable and compute
+\[
+ r_{\rm within}=\operatorname{cor}_{s,j}
+ (x_{sj}-\bar x_s,\ y_{sj}-\bar y_s).
+\]
+This pooled residual correlation gives more influence to scenarios with larger differences. We also correlate the changes in score and outcome between each treatment and its own baseline. This produces three pairs per scenario.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{crit_vs_sharpe.pdf}
+\caption{Each point is a portfolio. The left panel mixes variation between markets and between portfolios. The right panel subtracts the six-run mean in each market from both axes. Both panels use the same 210 runs. The vertical scales differ.}
+\label{fig:scatter}
+\end{figure*}
+
+\subsection{Selecting by score}
+We added this analysis after examining the original correlations. For each scenario, let $T_s$ contain the configurations tied for the highest stored score. The expected gain over drawing one of the six uniformly is
+\[
+ G_s(y)=\frac{1}{|T_s|}\sum_{j\in T_s}y_{sj}
+       -\frac16\sum_{j=1}^6 y_{sj}.
+\]
+We split ties evenly and average $G_s$ across scenarios. The second term averages six realized outcomes. Computing Sharpe after blending the portfolios would answer a different question because the blend changes volatility. The uniform benchmark asks what the score adds once all six portfolios already exist. We ignore generation costs in this comparison.
+
+For a stability check, we replace the original scores with a second GPT-5 evaluation of the same 490 arguments. We leave portfolios and prices fixed. We compare the two top sets exactly and recompute $G_s$. This check uses the same evaluator family, so shared biases may persist.
+
+\subsection{Uncertainty}
+We draw 10{,}000 bootstrap samples of whole scenarios with replacement and report the 2.5th and 97.5th percentiles. Keeping the six decisions together preserves the common market history. In a second analysis we sample quarters as blocks. For the correlation we retain scenario centering. For selection we give each quarter equal weight by averaging the gains inside it first.
+
+The intervals describe variation across this historical panel. The 12 quarters may themselves be dependent. We have one stored draw per configuration and scenario, so the bootstrap cannot tell us how stable a new set of model generations would be. All selection analyses are exploratory. We set no equivalence margin.
+
+\section{Does the rubric help choose a portfolio?}
+The mean score barely changed when we repeated the audit, but the leading portfolio often did.
 \begin{table}[t]
 \centering\small
-% Source: analysis/rq1/per_run_results.csv, analysis/rq1/rq1_clustered_stats.json, analysis/test_review_replay.py, icml2027/quarter_sensitivity.json
 \caption{Correlation of reasoning scores with outcomes. Brackets give scenario bootstrap 95\% intervals. The first two rows use 210 runs and the third uses 105 differences.}
 \begin{tabular}{@{}lcc@{}}
 \toprule
@@ -58,62 +130,128 @@ Paired changes & $-0.02\,[-0.22,0.18]$ & $0.01\,[-0.19,0.21]$\\
 \label{tab:panel}
 \end{table}
 
-\section{Results}
-\paragraph{Do the scores track the outcome?}
-% Source: analysis/rq1/per_run_results.csv, analysis/rq1/rq1_clustered_stats.json, analysis/test_review_replay.py, icml2027/quarter_sensitivity.json
-The pooled correlation with Sharpe is small and positive. It moves close to zero after centering by scenario (Table~\ref{tab:panel}). Resampling quarters gives a within-scenario interval of $[-0.18,0.10]$. Allowing separate intercepts for the six conditions in addition to the scenario intercepts gives $r=-0.013$ with a scenario interval of $[-0.15,0.13]$. These estimates allow associations of either sign. They do not establish equivalence to zero.
+\paragraph{Association.}
+The small positive pooled correlation with Sharpe largely disappears within scenarios (Figure~\ref{fig:scatter}, Table~\ref{tab:panel}). The quarter bootstrap gives a within-scenario interval of $[-0.18,0.10]$. Removing the six configuration means as well as scenario means gives $r=-0.013$ with a scenario interval of $[-0.15,0.13]$. These estimates leave room for modest associations in either direction.
 
-\paragraph{What changed after a retry?}
-% Source: analysis/rq1/per_run_results.csv, analysis/rq1/rq1_clustered_stats.json, analysis/test_review_replay.py, icml2027/quarter_sensitivity.json
-Under A7, the Sharpe ratio rose in 24 of 35 scenarios, with a mean change of $+0.143$ across all scenarios. The paired $t$ statistic was 2.30 (unadjusted $p=0.028$). This misses the Bonferroni threshold of $0.05/3$ even if we restrict attention to three Sharpe comparisons. Under A8, Sharpe rose in 20 of 35 scenarios (mean change $+0.044$). Under A10 it rose in 15 of 35 (mean change $-0.089$). The difference between the A7 and A8 estimates alone cannot tell us whether adding a third agent changed the effect.
+\paragraph{Could the portfolio judge obscure a useful signal?}
+We backtested each agent's own final allocation under the same execution rules. Comparing each agent with the others in the same debate gives $r=0.020$ between score and own Sharpe across 490 agent decisions, with interval $[-0.094,0.170]$. Thus the weak association also appears before synthesis. Appendix~\ref{app:repeat} gives both evaluations.
 
-The A7 retry combined a prompt about convergence with a cap on allocation changes. A cap could reduce exposure to a poor revision even if the disagreement prompt had no effect. The observed comparison cannot distinguish these explanations.
-
-\paragraph{Separate historical comparison.}
-% Source: archive_replay.json and analysis/archive_replay.py
-We recovered all 490 individual reasoning scores from the saved rubric responses. All 210 runs used enriched agent profiles, including the intervention baselines. The archive therefore cannot reproduce the earlier comparison of base and enriched prompts. We exclude that comparison.
-
-\section{A new controlled comparison}
-
-Does an extra warning about convergence change the decision when both groups already face the same revision limit? We tested this separately from the archive. We used Claude Haiku 5.5 and Gemini 2.5 Flash-Lite on the same 35 scenarios, once per provider. Each model played both roles. A macro analyst and a technical analyst each proposed a portfolio, then saw the other's proposal and revised their own.
-
-\paragraph{Profiles and outcomes.}
-We used the standard and intense enriched role descriptions and contracts from the repository. We shortened each memo to a common opening and the first 1,500 characters of each available asset block. One technology memo lacked data for two eligible names, which we omitted from the choices. We combined critique and revision and requested integer percentages. We checked asset names, nonnegative weights and totals. We retained portfolios outside the requested two-to-five asset range. Five provider--scenario records needed additional format attempts after the first two tries.
-
-We averaged the two agents' weights. We simulated fractional buy-and-hold positions from the first trading day's close through quarter end, with zero interest on cash and no transaction costs. We divided the mean daily return by its sample standard deviation and multiplied by $\sqrt{252}$. These choices differ from the archive's execution and scoring conventions. Each provider also graded the other's two revised explanations, without profile labels or realized returns, awarding a point each for evidence, mechanism and downside risk. This exploratory three-point rubric differs from CRIT.
+\paragraph{Choice and stability.}
+Original scores averaged 0.837 and the second scores averaged 0.836. The two sets of scores correlated at 0.75, yet they picked exactly the same top set in only 17 of 35 scenarios. Two original top sets contained ties. Consider the scenario labeled 2021Q4 in Table~\ref{tab:case}. The two leading scores were just 0.0025 apart. Rescoring flipped their order, while a third portfolio achieved the highest Sharpe.
 
 \begin{table}[t]
 \centering\small
-\begin{tabular}{lrr}
+\caption{One scenario, ordered by configuration. Bold marks the highest value in each column. Rescoring leaves the realized outcomes fixed.}
+\label{tab:case}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Paired difference & Claude & Gemini\\
+2021Q4 & Score & Rescore & Sharpe\\
 \midrule
-Enriched minus standard, Sharpe & $+0.529$ & $-0.064$\\
-Enriched minus standard, rating & $-0.100$ & $-0.100$\\
-Warning plus cap minus cap, Sharpe & $+0.005$ & $-0.005$\\
-Cap minus neutral, Sharpe & $+0.004$ & $-0.042$\\
+A7 baseline & .8250 & .8275 & 2.284\\
+A7 intervention & .8013 & .7925 & 2.489\\
+A8 baseline & .8108 & .8133 & 2.330\\
+A8 intervention & .8192 & .8300 & \textbf{3.278}\\
+A10 baseline & .8500 & \textbf{.8438} & 2.559\\
+A10 intervention & \textbf{.8525} & .8400 & 2.544\\
 \bottomrule
 \end{tabular}
-\caption{New comparisons across 35 scenarios. The profile contrasts use the first revisions. The retry contrasts start from the same enriched debate within each scenario and provider.}
 \end{table}
 
-For Claude, the mean Sharpe difference between profiles was positive even when we gave each of the 12 quarters equal weight ($+0.499$, 95\% bootstrap interval $[0.154,0.872]$). For Gemini the quarter-weighted estimate was $-0.112$ $[-0.466,0.145]$. Both rating intervals included zero. A result on one historical panel with one draw per cell gives little basis for choosing a trading strategy.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\linewidth]{choice.pdf}
+\caption{What changes when the same debates receive a second score? Each circle shows the gain from selecting by the original score relative to a uniform draw. Diamonds show the gain when rescoring changes the top set. A line crossing zero indicates that the selected portfolio moved from below to above the scenario mean or vice versa. All underlying portfolios and prices stay fixed.}
+\label{fig:choice}
+\end{figure*}
 
-\paragraph{Separating the two instructions.}
-We branched each enriched debate into four retries. All received a neutral recheck. We independently added a revision limit and a warning when base-two Jensen--Shannon divergence between the two allocations started at or above 0.10 and fell by more than 20\%. This happened in 3 Claude and 7 Gemini scenarios. The limit allowed changes to at most two positions, each by at most five percentage points relative to the original proposal. We retained noncompliant revisions. Under the cap alone, 60 of 70 Claude and 18 of 70 Gemini revisions met the limit.
+The original selection rule beat the six-portfolio mean Sharpe in 14 scenarios (Figure~\ref{fig:choice}). Its mean gain was $-0.065$ $[-0.164,0.028]$. The second evaluation gave $-0.039$ $[-0.135,0.050]$. Neither estimate indicates a reliable advantage. The original choice also lost 0.60 percentage points of return on average relative to uniform selection. This interval excluded zero only under the original scoring and scenario weighting (Appendix~\ref{app:repeat}). The estimated penalty is sensitive to both choices.
 
-The primary contrast adds the conditional warning to the cap. The paired 95\% intervals from 10,000 scenario resamples were $[-0.010,0.021]$ for Claude and $[-0.021,0.005]$ for Gemini. With few triggers and uneven adherence, this estimates the effect of assigning the instruction across the panel. It does not establish equivalence or measure an enforced trading limit.
+\paragraph{A simpler financial baseline.}
+A uniform draw over agent portfolios differs from allocating equal amounts to the underlying securities with available returns. Only 73 of the 210 group portfolios beat the latter benchmark on quarterly return. The mean gap was $-2.38$ percentage points $[-4.14,-0.83]$. This comparison includes differences in cash exposure and execution. It cannot isolate the contribution of debate.
 
-\paragraph{Can the agents still identify masked companies?}
-We drew one available company per scenario, removed explicit identifiers from its evidence and offered the shuffled candidate list. Even after masking additional product names, Claude identified 35 of 35 and Gemini 32 of 35. Uniform guessing would yield 5.49 in expectation. Recognizable evidence can survive string replacement. This test cannot determine whether a model knew later returns.
+\paragraph{What changed under the original interventions?}
+A7 increased Sharpe in 24 of 35 scenarios. Its mean paired change was $+0.143$ (paired $t=2.30$, nominal $p=0.028$). This misses even a Bonferroni threshold of $0.05/3$ for the three Sharpe contrasts. A8 and A10 gave smaller or negative point estimates (Appendix~\ref{app:archive}). The A7 treatment bundled another generation, a warning and a revision limit. A small revision could preserve a good proposal even if the warning itself contributed nothing.
+
+\section{Separating a warning from a revision limit}
+\label{sec:controlled}
+Imagine two agents converge on similar portfolios. One explanation is that the stronger argument persuaded both. Another is that each deferred to the other. The distance between their allocations cannot tell us which occurred. We can test whether asking them to revisit the evidence improves the decision beyond asking them to make small changes.
+
+\subsection{A new debate for each provider}
+We used Claude Haiku 5.5 and Gemini 2.5 Flash-Lite separately on the same 35 scenarios. Each model played both macro and technical roles. Using two providers lets us examine how sensitive the comparison is to the model. The scenarios overlap completely with the archive, so they provide no new market periods.
+
+Each agent read the same shortened briefing and independently proposed weights in whole percentage points. Each then saw both proposals and combined critique and revision in one response. We averaged the two revised allocations to keep aggregation fixed. We evaluated fractional buy-and-hold positions from the first trading close through quarter end, with zero cash interest and no transaction costs. We report $\sqrt{252}$ times mean daily return divided by its sample standard deviation. These execution rules differ from those of the original simulation. We compare arms within each provider.
+
+\paragraph{Do enriched instructions help?}
+We first compared standard and enriched role descriptions and contracts under the same compact output format. An enriched profile asks agents to articulate mechanisms and what could invalidate a claim. Both profiles ask for a rationale under 50 words, leaving little room to express that structure. The other provider graded the two revised explanations together, without the profile labels or returns. The evaluator awarded one point for a verifiable fact, one for a plausible mechanism linking evidence to the allocation and one for an explicit downside risk. The new rubric measures a narrower task than CRIT.
+
+\begin{table*}[t]
+\centering\small
+\caption{Mean paired changes on 35 scenarios with 95\% scenario bootstrap intervals. Positive values favor the first condition. The rating uses a 0--3 scale. All other rows use annualized Sharpe. Only the first two rows compare different profiles.}
+\label{tab:new}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Comparison & Claude Haiku 5.5 & Gemini 2.5 Flash-Lite\\
+\midrule
+Enriched minus standard, Sharpe & $+0.529\ [0.168,0.935]$ & $-0.064\ [-0.399,0.212]$\\
+Enriched minus standard, rating & $-0.100\ [-0.271,0.071]$ & $-0.100\ [-0.243,0.043]$\\
+\midrule
+Neutral recheck minus first revision & $+0.011\ [-0.037,0.055]$ & $-0.021\ [-0.068,0.021]$\\
+Conditional warning minus neutral & $-0.032\ [-0.094,0.027]$ & $-0.001\ [-0.006,0.005]$\\
+Limit minus neutral & $+0.004\ [-0.058,0.065]$ & $-0.042\ [-0.119,0.017]$\\
+Both minus limit (primary) & $+0.005\ [-0.010,0.021]$ & $-0.005\ [-0.021,0.005]$\\
+Interaction & $+0.037\ [-0.024,0.100]$ & $-0.004\ [-0.026,0.011]$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The enriched profile improved mean Sharpe for Claude in this sample (Table~\ref{tab:new}). The Gemini estimate was slightly negative and imprecise. Giving each quarter equal weight produced estimates of $+0.499$ $[0.154,0.872]$ and $-0.112$ $[-0.466,0.145]$, respectively. Both models received slightly lower average ratings under enrichment. We did not test the difference between providers. A positive interval for one and an interval spanning zero for the other do not establish a provider difference.
+
+\subsection{Four retries from one starting point}
+We saved each enriched debate after the first revision and branched it into four alternatives. Every agent received the same request to recheck its revision once. We crossed two additions to that request.
+\begin{itemize}
+\item The \emph{warning} asks whether agreement displaced independent evidence. It appears only if initial base-two Jensen--Shannon divergence is at least 0.10 and falls by more than 20\% after revision.
+\item The \emph{limit} asks the agent to change at most two positions, including cash, by at most five percentage points each from its original proposal. It applies whenever assigned, regardless of convergence.
+\end{itemize}
+We computed the trigger before branching. This keeps the initial debate fixed across all four arms. The planned primary comparison subtracts the limit-only outcome from the combined outcome on every scenario. It measures the average effect of assigning a conditional warning policy. We kept every valid allocation, including those that exceeded the requested limit.
+
+\paragraph{How often did the arms differ?}
+Only 3 Claude debates and 7 Gemini debates triggered the warning. For the others, both arms in the primary comparison received identical instructions in separate calls. Even the same request can produce different allocations. Among the 32 untriggered Claude scenarios, the mean difference was $+0.008$ in Sharpe. Among the three triggered cases it was $-0.025$. The corresponding Gemini means were zero and $-0.026$. These small subsets offer little precision.
+
+The limit also varied in practice. Under the limit alone, 60 of 70 Claude revisions and 18 of 70 Gemini revisions stayed within bounds. Under both instructions the counts were 62 and 20. Excluding violations would select agents according to how they responded to treatment. Keeping them means that the experiment evaluates an instruction, with no guarantee that exposure actually changed as requested.
+
+\paragraph{What did the warning add?}
+The panel averages were close to zero for both providers (Table~\ref{tab:new}). In particular, the small positive Claude average combines a negative change in the three triggered cases with positive variation elsewhere. It would be misleading to attribute that average to persuasion by the warning. The data cannot establish how well a binding limit would work or how agents would respond on a larger sample of convergent debates.
+
+\section{Can agents identify the companies?}
+Even a briefing with every explicit ticker removed may describe a distinctive company. We tested how much an agent could recover from a single issuer's evidence.
+
+For each scenario we sampled one available issuer and gave both models a shuffled list of eligible names as ticker symbols. We replaced known company names, aliases and tickers in the passage with scenario-specific codes. A second mask also removed a list of product and business cues. The candidate list remained visible. The same target and choices served both masks.
+
+Claude identified 35 of 35 issuers under each mask and Gemini identified 32 of 35 under each. Uniform guessing would yield 5.49 correct in expectation, summing the reciprocal candidate counts. Equal totals need not imply identical errors. The test shows that these masks leave enough information for recognition among known alternatives. It does not tell us whether models retrieved future prices, inferred identities from financial ratios or used some remaining textual clue. The portfolio experiments used the original identities.
+
+\section{Discussion and limitations}
+\paragraph{A stable mean can hide unstable choices.}
+The original scores had standard deviation 0.023 across runs. Rescoring changed individual group scores by 0.012 on average in absolute value. Small changes can reorder close candidates. Reporting agreement on the actual choice therefore adds information beyond the correlation between two evaluations. For an evaluator used to select an action, we would report both selection stability and the outcome relative to a simple selection rule.
+
+\paragraph{What the panel leaves open.}
+Market outcomes contain shocks the agents could not infer from the briefing. Similar portfolios also leave little scope for a score to distinguish performance. The experiment cannot separate these explanations from a weakness of the rubric. The same-family rescore leaves independent evaluation of the archived debates open. The new cross-provider judgments cover shorter explanations under a different rubric.
+
+The 35 scenarios share issuers and periods. There is no prospective test after a verified training cutoff, and the second experiment contributes one retained generation per cell. A stronger test would collect new quarters prospectively, repeat each debate and allocate extra sampling to triggered cases before observing outcomes. It would report the effect in those cases separately from the frequency with which the intervention is needed.
 
 \section{Conclusion}
-Within a scenario, higher reasoning scores gave little guidance about which allocation would perform better. The intervals still allow modest associations in either direction. In the new experiment, adding a conditional warning to the cap produced small average changes with intervals spanning zero.
+In this panel, selecting the portfolio with the strongest argument according to CRIT gave no clear advantage over a uniform draw. Repeating the audit changed the leading set in more than half the scenarios. Separating the warning from the revision limit revealed how rarely the warning reached an agent. Both results point to a practical evaluation question. When a score or a warning is meant to change a decision, how often does it change the choice, and what happens on those occasions?
 
 \section*{Impact Statement}
-Treating an automated reasoning score as proof of good decisions could encourage reliance on untested policies. The historical simulation does not establish performance in live markets.
+An automated rating can make an uncertain recommendation look well supported. Selecting investments by such ratings could expose users to losses. These historical simulations cannot establish live trading performance. We also found that removing names from financial evidence can leave companies recognizable, which matters when sharing masked data.
+
 \section*{AI Disclosure Statement}
-We used OpenAI Codex to draft and edit this analysis, check the reported statistics against saved runs and implement the quarter bootstrap that retains within-scenario centering. Codex also helped implement, run and describe the follow-up experiments.
+We used OpenAI Codex for research design, code generation, analysis of stored records, literature searches, drafting and editing. Codex helped implement and run the follow-up experiments and develop the retrospective selection analysis. Sections 3--7 and the appendices describe the models used as experimental agents and evaluators.
 \bibliography{refs}
 \bibliographystyle{icml2027}
+\clearpage
+\onecolumn
+\appendix
+\input{appendix}
+\clearpage
+\input{templates}
 \end{document}

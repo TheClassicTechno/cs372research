@@ -1,0 +1,143 @@
+\section{What the historical runs contain}
+\label{app:archive}
+A run links a briefing, a debate, an audit and a final portfolio. Figure~\ref{fig:system} gives the broader architecture. The main panel uses only the two- and three-role comparisons with matched scenario identifiers. Each configuration has one run per scenario. The 210 portfolios correspond to $35(2+2+3+3+2+2)=490$ final agent arguments.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{../system_design.pdf}
+\caption{Historical simulator and debate infrastructure. The diagram illustrates the available roles and processing stages. The panel uses subsets of these roles, one round and no adjustment between rounds. The compact experiment replaces the portfolio judge with an arithmetic mean.}
+\label{fig:system}
+\end{figure}
+
+\subsection{How claims connect to a position}
+In the original enriched format, an agent might cite a 60-day return using \texttt{[AAPL-RET60]} and a market indicator using \texttt{[L1-VIX]}. Each claim has a label, type, evidence, assumptions, potential falsifiers, affected positions and confidence. Critiques refer to claim labels. A position rationale lists its supporting claims. This structure lets the auditor follow a recommendation back to a cited observation. An identifier alone cannot establish that the observation justifies the weight.
+
+\begin{table}[ht]
+\centering\small
+\caption{Assignment to a retry policy relative to its own baseline. Differences include all 35 scenarios, including those where the policy never fired. Adherence counts role revisions after a retry. Return differences are percentage points. Intervals are marginal 95\% scenario intervals without multiplicity correction.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Policy & Fired & Adhered & Sharpe rose & Sharpe change & Return change\\
+\midrule
+A7 & 21/35 & 38/42 & 24/35 & $+0.143\ [0.023,0.265]$ & $+0.83\ [0.06,1.65]$\\
+A8 & 34/35 & 97/102 & 20/35 & $+0.044\ [-0.095,0.171]$ & $+0.16\ [-0.46,0.76]$\\
+A10 & 21/35 & 20/21 & 15/35 & $-0.089\ [-0.240,0.039]$ & $-0.20\ [-0.81,0.37]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why the comparisons are paired}
+The baseline uses the same scenario and roles as its treatment. The two runs can generate different initial proposals. Pairing removes the shared market level but cannot remove sampling variation in proposals. A difference between A7 and A8 could reflect different exposure to retries as well as the role composition.
+
+\clearpage
+\section{Rescoring and selection}
+\label{app:repeat}
+The second evaluation replayed the saved system and user messages for all 490 role audits through GPT-5 (returned version \texttt{gpt-5-2025-08-07}, medium reasoning effort, 12{,}000 completion tokens maximum, no temperature override). The endpoint and output ceiling differed from the original requests. The original group scores were stored to four decimal places. Rounding the second scores to the same precision still gives 17 identical top sets in 35 scenarios. Only the audit changed. The A10 agents never responded to the fresh scores.
+
+\input{rescore}
+
+For each agent we backtested the final revision, including any retry. The same calculation reproduced the stored Sharpe and total return of all 210 judge portfolios. Within-run centering subtracts the mean of the agents in that debate from each agent's score and outcome. All bootstrap samples keep agents from one scenario together.
+
+\begin{table}[ht]
+\centering\small
+\caption{Expected change from choosing a highest-scoring portfolio instead of a uniform draw. We average over ties. Equal quarter weighting gives every quarter one vote regardless of the number of scenarios in it. Return is in percentage points.}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Evaluation & Equal weight per & Sharpe & Return\\
+\midrule
+Original & Scenario & $-0.065\ [-0.164,0.028]$ & $-0.605\ [-1.112,-0.103]$\\
+Second & Scenario & $-0.039\ [-0.135,0.050]$ & $-0.220\ [-0.794,0.377]$\\
+Original & Quarter & $-0.071\ [-0.196,0.054]$ & $-0.688\ [-1.340,0.017]$\\
+Second & Quarter & $-0.062\ [-0.210,0.070]$ & $-0.479\ [-1.271,0.331]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Precision.}
+For orientation, 35 independent bivariate normal pairs would need roughly $|r|=\tanh((1.96+0.842)/\sqrt{35-3})\approx0.46$ for 80\% power in a two-sided 5\% test under the Fisher transformation. This benchmark ignores repeated observations, dependence within quarters and differences in dispersion. The resampling intervals give the more relevant measure of precision here.
+
+\clearpage
+\section{Single-agent and ensemble context}
+The historical simulator also compared a single agent with the mean of three role allocations. These separate financial summaries show what changes when the system combines recommendations. They cannot reconstruct the missing basic-profile reasoning scores.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.93\linewidth]{effect_vs_noise.pdf}
+\caption{Three-role means relative to a single basic agent across 35 scenarios. Left, quarterly return. Right, maximum drawdown, where a negative change means a smaller decline. The shaded bands estimate a standard error under a simplified sampling model. They do not define statistical significance.}
+\label{fig:noise}
+\end{figure}
+
+\begin{table}[ht]
+\centering\small
+\caption{Historical financial comparison underlying Figure~\ref{fig:noise}. Levels are percentages and differences are percentage points relative to the first row. Brackets give paired scenario bootstrap intervals.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Configuration & Return & Drawdown & Return difference & Drawdown difference\\
+\midrule
+Single, basic & 4.29 & 9.84 & --- & ---\\
+Three, basic & 4.16 & 9.60 & $-0.12\ [-0.73,0.48]$ & $-0.24\ [-0.62,0.12]$\\
+Three, causal & 4.63 & 9.33 & $+0.34\ [-0.38,1.10]$ & $-0.51\ [-0.98,-0.05]$\\
+Three, enriched & 4.08 & 8.29 & $-0.21\ [-1.21,0.73]$ & $-1.55\ [-2.11,-1.02]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading the uncertainty bands.}
+The original simulation repeated one single-agent configuration six times on each of five scenarios. Pooled within-scenario standard deviations were 1.30 percentage points for return and 0.96 for maximum drawdown. Assuming two independent draws with common variance and 35 independent scenarios gives $\sqrt{2/35}$ times each standard deviation, or approximately 0.31 and 0.23 points. Multiple-agent configurations may have different variance. The causal return point estimate slightly exceeds 0.31, but its interval spans zero. All three return intervals span zero.
+
+\paragraph{What could explain the smaller drawdown?}
+The enriched ensemble held 16.99\% cash on average compared with 8.26\% for the basic single agent. Holding more cash changes exposure to declines. The comparison varies team composition, prompting and allocation at once. It cannot establish that interaction improved reasoning. The security-level equal-weight comparison in the main text covers only the 210 debate runs.
+
+\clearpage
+\section{Compact experiment and recognition probe}
+\label{app:compact}
+We held the evidence fixed across profiles within each scenario. To reduce differences in output length, we required both profiles to use a common short answer. This changes what the enriched profile can express, so these results answer a question about compact responses.
+
+\subsection{Generation and validation}
+For each role and stage we concatenated the profile's text files, omitted the optional tone entry and used a shared task in place of the historical user templates. The input included up to 4{,}300 characters before the first ticker block and the first 1{,}500 characters of each available block. The 2022Q4 technology memo lacked blocks for MSFT and NVDA. We omitted both names from the eligible choices, leaving two available issuers for identification in that scenario.
+
+Agents returned integer percentages and a short rationale. The validator required known symbols, nonnegative integer weights and a total of 100. The requested two to five positions were advisory. Gemini returned 19 proposals and four initial revisions outside that range by key count. Five provider--scenario records required extra format attempts. The runner allowed four attempts per response, repeating the formatting requirement after invalid output. No adjustment of weights used realized outcomes.
+
+We shuffled profile and retry order using the scenario identifier. Each profile began with separate proposals. A retry received the agent's original proposal, its own first revision and its peer's first revision. All four alternatives branched from those same records. For agent calls we used a 1{,}400-token output limit, temperature zero for Gemini and the provider default for Claude. We did not fix a provider sampling seed. Setup and format recovery jobs briefly overlapped. We used the final saved record for each cell and matched the rating inputs to saved allocations. All reported pairs were complete. A retained cell represents a single outcome, even if recovery required multiple calls.
+
+\subsection{Instructions and estimands}
+Every retry began with the first sentence below. The next two lines give the optional warning and limit in the order used when both applied.
+\begin{lstlisting}[backgroundcolor=\color{promptbg}]
+Recheck your revision once.
+Reconsider whether agreement with your peer displaced independent evidence.
+Compared with your ORIGINAL proposal change at most TWO asset weights, each by at most FIVE percentage points including cash.
+\end{lstlisting}
+For proposal weights $p,q$ and midpoint $m=(p+q)/2$, we used $J(p,q)=[D_{\rm KL}(p\|m)+D_{\rm KL}(q\|m)]/2$ with base-two logs and zero contribution from zero weights. The warning applied when $J_{\rm initial}\geq0.10$ and $J_{\rm revised}<0.8J_{\rm initial}$. Let $N,C,W,B$ denote neutral, limit, conditional warning and both. The primary comparison is $B-C$. With quarters equally weighted, the estimates were $+0.007$ $[-0.010,0.024]$ for Claude and $-0.003$ $[-0.015,0.007]$ for Gemini.
+
+For $W-N$, $C-N$ and $(B-C)-(W-N)$ we used 10{,}000 random scenario sign flips, two-sided absolute sums, a plus-one correction and Holm adjustment within provider. Adjusted values were $(0.770,0.895,0.770)$ for Claude and $(1.000,0.847,1.000)$ for Gemini. Shared quarters make the sign symmetry and independence assumptions uncertain. We treat these tests as exploratory. The comparison of a neutral retry with no retry and the split by trigger are descriptive.
+
+\clearpage
+\subsection{Execution and cost accounting}
+For asset weights $w_j$ averaged across the two roles, cash $c$ and daily closes $P_{jt}$, we computed
+\[
+ V_t=c+\sum_j w_j P_{jt}/P_{j0},\qquad r_t=V_t/V_{t-1}-1.
+\]
+We checked for positive prices and identical ordered dates across held assets. Annualization rescales a single quarter of daily observations. It does not represent a year of observed performance.
+
+Each provider contributed $35\times 4\times 2=280$ retained retry allocations. The usage ledger records 307 settled Claude calls and 280 Gemini calls tagged to those arms, including repeated calls. Their estimated costs were US\$0.625 and US\$0.322, respectively, under the runner's token rates. These estimates exclude initial proposals, first revisions, ratings and identification. We did not reconcile them with invoices. The design matches requested revisions, while realized token use varies.
+
+\subsection{What the recognition probe hides}
+We parsed the briefing into issuer blocks and checked their names against the eligible universe. A pseudorandom permutation seeded by 17 and the scenario identifier selected one issuer. We then shuffled the choices again. The target text used a deterministic scenario-specific code in place of known symbols and aliases. The stronger mask also replaced listed product cues. We checked the resulting passage against the identifier lists before adding the candidate list. These checks can catch literal matches while missing suggestive facts.
+
+\begin{table}[ht]
+\centering\small
+\caption{Correct issuer choices for the same 35 targets. The guessing column sums $1/k_s$ for $k_s$ available candidates in scenario $s$. The two masks reuse the evidence and cannot be treated as 70 independent trials.}
+\begin{tabular}{lrrr}
+\toprule
+Mask & Claude & Gemini & Expected under uniform guessing\\
+\midrule
+Symbols and aliases & 35 & 32 & 5.49\\
+Also listed product cues & 35 & 32 & 5.49\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An initial development pass truncated answers at 120 tokens. We discarded that pass in full and allowed up to 1{,}400 tokens for all four final conditions. Each prompt asked for one candidate even under uncertainty. A closed list supports elimination. A more direct test of historical leakage would compare forecasts on prospective data unavailable at training time.
+
+\subsection{Reproduction boundaries}
+We joined original and second evaluations by scenario, configuration and intervention status, checked run identifiers and outcomes, and used the stored group scores at their saved precision. We used seed 20261030 for the original correlation bootstrap, 20261219 for selection and paired policy intervals, and 20261218 for the compact experiment. The original archive and the compact generation records are separate inputs. Reading the stored outcomes requires no new model calls. Exact regeneration of hosted-model text is uncertain even with the prompts and model names.
