@@ -92,7 +92,8 @@ def evaluate(data, prices, now):
                 rated.update(bare=bare,over_bare=rated["selected"]-bare["selected"],
                              over_trend=rated["selected"]-res["trend"]["selected"],
                              over_equal=rated["selected"]-res["equal"],
-                             cross_indices=np.flatnonzero(other).tolist(),cross=pick(full[other],returns[other]))
+                             cross_indices=np.flatnonzero(other).tolist(),cross=pick(full[other],returns[other]),
+                             same_indices=np.flatnonzero(~other).tolist(),same=pick(full[~other],returns[~other]))
                 res["judges"][judge]=rated
             results.append(res)
             if mode=="blinded":
@@ -105,6 +106,7 @@ def evaluate(data, prices, now):
             means={k:float(np.mean([row[k] for row in rows]))
                    for k in ("gain","over_bare","over_trend","over_equal")}
             means["cross_gain"]=float(np.mean([row["cross"]["gain"] for row in rows]))
+            means["same_gain"]=float(np.mean([row["same"]["gain"] for row in rows]))
             summary[mode][judge]=means
     return dict(window=w,primary=float(np.mean(primary)),summary=summary,cases=results)
 
@@ -146,6 +148,11 @@ def collect(action, index, folder):
         out=evaluate(data,px,now)
         out.update(price_sha256=digest,panel_sha256=hashlib.sha256(raw_panel).hexdigest())
         if index==0:
+            from score_reasons import analyze
+            extra=(REPO/"icml2027/explanations.json").read_bytes()
+            if hashlib.sha256(extra).hexdigest()!="12ab9b45d53a0faef962274a0234681b9616b74f877d4fbc8a31e445de26d32c":
+                raise ValueError("Explanation record changed")
+            out["rationale"]=analyze(data,json.loads(extra),out["cases"])
             out["original_pilot"]=forward(px,load_frozen(REPO/"icml2027/forward.json"))
     out["retrieved"]=dt.datetime.now(NY).isoformat()
     folder.mkdir()
