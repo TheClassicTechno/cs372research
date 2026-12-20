@@ -1,0 +1,8 @@
+\section{When was the evidence available?}
+Historical evaluations can leak information through either the inputs or the model's prior knowledge. Look-Ahead-Bench examines this risk in financial workflows \citep{benhenda2026look}. ForecastBench instead asks questions whose outcomes have yet to resolve \citep{karger2024forecast}. We checked the timing of our filings and forecasts separately.
+
+% Source: round2/timing.py, result.json and sec_dates.json
+We matched 225 issuer, form and filing-date combinations to SEC acceptance timestamps. For each combination we compared the latest matching acceptance with 4 p.m. Eastern on its earliest memo cutoff date. The shortest gap was 47.55 hours. Requiring a full day of lead time excluded no references. Seven days excluded one and 30 days excluded 20. This fixed clock convention does not reconstruct the actual market close on every date. Acceptance alone cannot establish when each input reached the agent or what the model already knew.
+
+% Source: round2/timing.py, fast/w1_seal.json and analysis/fast_data.py
+The first accelerated panel matched its recorded SHA-256 digest. Its recorded freeze on December 19, 2026 fell between the December 18 feature cutoff and December 21 entry. A local digest checks integrity but cannot independently attest to creation time. Among six planned windows, no two short return intervals overlap. Five pairs of longer intervals overlap. Even the short intervals share assets. We report no future returns from this check.
