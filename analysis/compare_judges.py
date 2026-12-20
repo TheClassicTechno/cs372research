@@ -45,8 +45,14 @@ def summarize(folder, root):
     out["quarter_check"] = estimate(x.assign(rho_bar=x.gemini))
     out["group_mae"] = (x.original-x.gemini).abs().mean()
     choices = []
+    out["selections"] = []
     for _, g in x.groupby("scenario_id"):
         a,b = weight(g.original), weight(g.gemini)
+        out["selections"].append(dict(scenario=g.scenario_id.iloc[0],
+            candidates=[dict(configuration=f"A{r.ablation_id} {r.condition}",
+                             original=r.original,gemini=r.gemini,sharpe=r.sharpe,
+                             return_pp=r.total_return,gpt_weight=float(u),gemini_weight=float(v))
+                        for r,u,v in zip(g.itertuples(),a,b)]))
         choices.append(dict(quarter=g.quarter.iloc[0], same=bool(np.array_equal(a,b)),
                      overlap=float(np.minimum(a,b).sum()), tie=int(sum(b>0)>1),
                      sharpe=float(b@g.sharpe-g.sharpe.mean()),
