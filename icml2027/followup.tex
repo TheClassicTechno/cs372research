@@ -21,6 +21,31 @@ For each judge, we averaged dimensions within role and roles within debate. We r
 
 Gemini's within-scenario correlation with Sharpe was $0.083$ (quarter bootstrap $[-0.025,0.229]$). A weak linear relationship across six alternatives can coexist with a gain at the top. Averaging Gemini's selection gain equally across quarters gave $+0.123$ $[0.056,0.196]$. Omitting 2023Q1 gave $+0.091$ $[0.027,0.158]$ with equal scenario weights. Gemini's selected return exceeded the scenario mean by 0.32 percentage points $[-0.15,0.75]$ and the reconstructed GPT-5 choice by 0.89 points $[0.29,1.52]$. We used 10,000 percentile bootstrap draws at the indicated unit. These exploratory comparisons use one Gemini evaluation per argument. They cannot distinguish stable differences between providers from variation across calls.
 
+\subsection{How much does the comparison depend on the market period?}
+\label{app:calendar}
+
+% Source: robustness_dec19/audit.py and results.json, icml2027/gemini_results.json
+Scenarios from the same quarter share market shocks. We therefore repeated the historical comparison with larger units of resampling. We kept the six portfolios and both judges' ratings together for each scenario, giving equal weight to tied winners within a judge. We compared the outcomes of the selected runs, averaging outcomes across ties. We drew whole calendar periods with replacement and divided the sum of paired differences by the number of scenarios in each draw. This keeps the original target, the average difference across scenarios, even when periods have different numbers of scenarios.
+
+% Source: robustness_dec19/results.json, quarter, half_year and year
+\begin{table}[ht]
+\centering
+\caption{Gemini minus GPT-5 on the same historical choices. The mean differences were $+0.171$ in Sharpe and $+0.895$ percentage points in return. Each column gives pointwise 95\% percentile intervals from 20,000 paired bootstrap draws.}
+\label{tab:calendarchoice}
+\begin{tabular}{lrrr}
+\toprule
+Unit & Observed periods & Sharpe difference & Return difference (points)\\
+\midrule
+Quarter & 12 & $[0.013,0.336]$ & $[0.189,1.534]$\\
+Half-year & 8 & $[0.037,0.319]$ & $[0.136,1.561]$\\
+Year & 5 & $[-0.024,0.251]$ & $[-0.028,1.422]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Source: robustness_dec19/results.json, year.omit and equal_period_average
+Giving each quarter equal weight yielded a Sharpe difference of $+0.187$. Omitting each year in turn gave differences from $+0.123$ to $+0.206$. Yet both annual intervals include zero (Table~\ref{tab:calendarchoice}). Only five calendar years contributed observations. Some quarters are missing, and dependence can span calendar boundaries. This exploratory check leaves open whether the ranking would persist in unseen markets.
+
 \section{Checking the information available at each cutoff}
 For each briefing date we retrieved the corresponding \href{https://alfred.stlouisfed.org/}{ALFRED} vintage. We compared the most recent unemployment rate (UNRATE) and industrial production index (INDPRO) and computed year-over-year growth from the latest available month and the same month one year earlier for headline and core CPI (CPIAUCSL and CPILFESL). We compared values to two decimal places. Unemployment matched once, in June 2022. The other series differed at all twelve cutoffs. Revisions, index rebasing and publication lags can each change the comparison. We cannot infer how much a discrepancy changed an allocation.
 
