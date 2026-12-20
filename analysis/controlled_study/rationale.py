@@ -27,6 +27,8 @@ def panel():
 def reasons(root,rows):
     found={}
     for path in root.glob("*.json"):
+        if len(path.stem)!=64:
+            continue
         tag,_,_,s=json.loads(path.read_text())
         if "plan" not in tag or not s:
             continue
@@ -40,10 +42,10 @@ def reasons(root,rows):
     return [found[r["rationale_sha256"]] for r in rows]
 
 
-def design(rows):
+def design(rows,baskets=3):
     rng=random.Random(20261220)
     donors={}
-    for b,m in itertools.product(range(3),MODES):
+    for b,m in itertools.product(range(baskets),MODES):
         ids=[i for i,r in enumerate(rows) if (r["basket"],r["mode"])==(b,m)]
         if len(ids)!=6:
             raise ValueError("Incomplete block")
@@ -76,13 +78,15 @@ def message(data,texts,donors,i,arm):
     return msg
 
 
-def run(data,texts,ask,now):
-    check_time(WINDOWS[0],now())
-    donors,jobs=design(data["rows"])
+def run(data,texts,ask,now,*,short=False):
+    check_time(data["window"][:3],now())
+    donors,jobs=design(data["rows"],len(data["features"]))
     def one(job):
         i,m,arm=job
         msg=message(data,texts,donors,i,arm)
-        for n in range(5):
+        if short:
+            msg=msg.replace("ten-session","two-session")
+        for n in range(8 if short else 5):
             try:
                 answer=ask(m,msg+" Respond only with the requested numeric quality JSON."*n,
                            f"explain-{i}-{arm}-{n}",1400,fenced=True)
@@ -91,11 +95,11 @@ def run(data,texts,ask,now):
             except (ValueError,TypeError,AttributeError,KeyError):
                 continue
         raise ValueError(job)
-    with ThreadPoolExecutor(8) as pool:
+    with ThreadPoolExecutor(22 if short else 8) as pool:
         scores=list(pool.map(one,jobs))
     stamp=now()
-    check_time(WINDOWS[0],stamp)
-    return dict(source=DIGEST,frozen=stamp.isoformat(),donors=[donors[i] for i in range(len(donors))],scores=scores)
+    check_time(data["window"][:3],stamp)
+    return dict(source=data["input_sha256"] if short else DIGEST,frozen=stamp.isoformat(),donors=[donors[i] for i in range(len(donors))],scores=scores)
 
 
 if __name__=="__main__":

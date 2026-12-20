@@ -52,15 +52,20 @@ def valid_scores(obj, keys):
             all(type(x) in (int,float) and 0<=x<=100 for x in obj.values()))
 
 
-def candidate(task, ask):
+def candidate(task, ask, *, short=False):
     idx, group, window, mode, author, style = task
     aliases, view = evidence(group,mode,window[0],window[0]+str(idx))
     prefix = f"rank-{window[0]}-{idx}-{mode}-{author}-{style}-"
     base = ("Simulated ten-session long-only portfolio. Use only this evidence. "
             "Do not invent facts. Refer to assets by letter only. "+view+"\n")
+    if short:
+        base=base.replace("ten-session","two-session")
+        prefix="fast-"+prefix
     def request(model, tag, text, valid):
-        for attempt in range(4):
+        for attempt in range(12 if short else 4):
             msg = base+text+" Return only a single JSON object."+" Check all keys and numbers."*attempt
+            if short and attempt>=7:
+                msg+=" Return precisely the requested fields and no others. Never include overall_grade, comments or extra keys."
             if mode=="blinded":
                 validate_mask(msg,group)
             try:
@@ -92,6 +97,11 @@ def candidate(task, ask):
                        "rating per key "+json.dumps(FIELDS)+". Proposal "+json.dumps({k:plan[k] for k in ("weights","reason")}),
                        lambda x:valid_scores(x,FIELDS))
         ratings[judge] = dict(bare=bare["quality"],full=full)
+        if short:
+            ratings[judge]["repeat"]=request(judge,judge+"repeat",intro+"Grade the argument. Check logic, use of the supplied facts, "
+                       "alternative explanations and whether the mechanism supports the choice. Give one numeric "
+                       "rating per key "+json.dumps(FIELDS)+". Proposal "+json.dumps({k:plan[k] for k in ("weights","reason")}),
+                       lambda x:valid_scores(x,FIELDS))
     return dict(basket=idx,mode=mode,author=author,style=style,
                 weights={t:plan["weights"][a] for a,t in aliases.items()},
                 rationale_sha256=hashlib.sha256(plan["reason"].encode()).hexdigest(),ratings=ratings)
