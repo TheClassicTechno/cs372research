@@ -42,8 +42,8 @@ def checks():
     return out
 
 
-def inputs(prices):
-    if (len(prices)<61 or str(prices.index[-1].date()) != CUTOFF or not prices.index.is_unique or
+def inputs(prices, cutoff=CUTOFF):
+    if (len(prices)<61 or str(prices.index[-1].date()) != cutoff or not prices.index.is_unique or
             not prices.index.is_monotonic_increasing or set(prices.columns)!=set(ASSETS)
             or not np.isfinite(prices.values).all() or (prices.values<=0).any()):
         raise ValueError("Missing, stale or invalid data")
