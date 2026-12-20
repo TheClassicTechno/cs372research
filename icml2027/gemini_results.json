@@ -1,0 +1,2176 @@
+{
+  "same_top": 4,
+  "scenarios": 35,
+  "agreement_r": 0.08105565019600651,
+  "within_sharpe_r": 0.08280225332536732,
+  "gain": [
+    0.11534300573842271,
+    0.045287550922051945,
+    0.18770777337957975
+  ],
+  "gain_change": [
+    0.1713976869030042,
+    0.05090726077551882,
+    0.3053705499998084
+  ],
+  "tokens": [
+    8437415,
+    177589
+  ],
+  "estimated_usd": 0.9147771,
+  "alternative_consideration": {
+    "n": 490,
+    "means": [
+      0.8343061224489797,
+      0.7979591836734694
+    ],
+    "mae": 0.07891836734693877,
+    "r": 0.12952646545516983
+  },
+  "causal_alignment": {
+    "n": 490,
+    "means": [
+      0.8199591836734693,
+      0.8435714285714285
+    ],
+    "mae": 0.06365306122448978,
+    "r": 0.24808434301246057
+  },
+  "evidential_support": {
+    "n": 490,
+    "means": [
+      0.8541224489795918,
+      0.9073469387755102
+    ],
+    "mae": 0.0559183673469388,
+    "r": 0.07385789148010576
+  },
+  "logical_validity": {
+    "n": 490,
+    "means": [
+      0.8397346938775511,
+      0.8197959183673468
+    ],
+    "mae": 0.05985714285714285,
+    "r": -0.007724876213988125
+  },
+  "role_score": {
+    "n": 490,
+    "means": [
+      0.8370306122448979,
+      0.8421683673469386
+    ],
+    "mae": 0.03446428571428571,
+    "r": 0.06058267847222091
+  },
+  "quarter_check": {
+    "quarters": 12,
+    "r": 0.08280225332536732,
+    "ci95": [
+      -0.02513513013990159,
+      0.22938161753460865
+    ],
+    "seed": 20261030,
+    "draws": 10000
+  },
+  "group_mae": 0.02402579365079365,
+  "selections": [
+    {
+      "scenario": "scenario_2021Q4",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.825,
+          "gemini": 0.8625,
+          "sharpe": 2.28422653841831,
+          "return_pp": 11.470917040579952,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.5
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.80125,
+          "gemini": 0.8374999999999999,
+          "sharpe": 2.489032639761599,
+          "return_pp": 12.675711734299927,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8108333333333334,
+          "gemini": 0.8458333333333333,
+          "sharpe": 2.3302560646729176,
+          "return_pp": 8.728038162319804,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8191666666666667,
+          "gemini": 0.8500000000000001,
+          "sharpe": 3.278370689029586,
+          "return_pp": 13.01199877487986,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.8500000000000001,
+          "gemini": 0.8625,
+          "sharpe": 2.558513610545242,
+          "return_pp": 13.951916428019862,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.5
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.8525,
+          "gemini": 0.84375,
+          "sharpe": 2.5443701374365792,
+          "return_pp": 12.82377346859983,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2021Q4_rand12_2",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.8162499999999999,
+          "gemini": 0.84375,
+          "sharpe": 1.5918478080059917,
+          "return_pp": 6.448988162319787,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.5
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.8362499999999999,
+          "gemini": 0.8375,
+          "sharpe": 2.0171578872294593,
+          "return_pp": 8.998517040579944,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8266666666666667,
+          "gemini": 0.8416666666666667,
+          "sharpe": 1.699375775341111,
+          "return_pp": 6.961478774879841,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8141666666666668,
+          "gemini": 0.8083333333333332,
+          "sharpe": 2.080645410335326,
+          "return_pp": 7.473391630919636,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.83875,
+          "gemini": 0.825,
+          "sharpe": 1.757466567217311,
+          "return_pp": 7.849671734299904,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.86125,
+          "gemini": 0.84375,
+          "sharpe": 2.1739462242267464,
+          "return_pp": 9.556714081159909,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.5
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2021Q4_rand7_1",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.845,
+          "gemini": 0.85625,
+          "sharpe": 2.545134830396771,
+          "return_pp": 16.802673468599824,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.83125,
+          "gemini": 0.84375,
+          "sharpe": 2.7369092021468036,
+          "return_pp": 17.48592346859982,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8358333333333334,
+          "gemini": 0.8583333333333334,
+          "sharpe": 2.7442017380327957,
+          "return_pp": 12.37832928405964,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.86,
+          "gemini": 0.85,
+          "sharpe": 2.9210740396324133,
+          "return_pp": 14.773450509179762,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.825,
+          "gemini": 0.85,
+          "sharpe": 2.7833670909610286,
+          "return_pp": 18.842058162319795,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.85625,
+          "gemini": 0.8374999999999999,
+          "sharpe": 2.8293041485282444,
+          "return_pp": 19.416816428019885,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2022Q1",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.87,
+          "gemini": 0.8125,
+          "sharpe": 0.0538232031234227,
+          "return_pp": -0.1947669392403477,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.8375,
+          "gemini": 0.8687499999999999,
+          "sharpe": 0.3658635930361393,
+          "return_pp": 1.2688074143461854,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.835,
+          "gemini": 0.8375,
+          "sharpe": -0.5249526826872669,
+          "return_pp": -2.790048232067231,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8250000000000001,
+          "gemini": 0.8375,
+          "sharpe": -0.1924299317009244,
+          "return_pp": -0.9906986409277596,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.8525,
+          "gemini": 0.84375,
+          "sharpe": 0.4518311564359687,
+          "return_pp": 1.6294730607596428,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.85375,
+          "gemini": 0.825,
+          "sharpe": -0.41842804819908,
+          "return_pp": -2.657249116033636,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2022Q1_rand3_1",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.81,
+          "gemini": 0.8625,
+          "sharpe": -1.2805592686022893,
+          "return_pp": -9.08487734810084,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.84875,
+          "gemini": 0.8812500000000001,
+          "sharpe": -1.2575745545896857,
+          "return_pp": -9.53530823206724,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8508333333333332,
+          "gemini": 0.8375,
+          "sharpe": -1.2365689576733974,
+          "return_pp": -8.007364287341174,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8125,
+          "gemini": 0.8416666666666667,
+          "sharpe": -1.2672409512512366,
+          "return_pp": -7.982239933754638,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.79875,
+          "gemini": 0.85,
+          "sharpe": -1.256957792265166,
+          "return_pp": -9.453008232067235,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.86375,
+          "gemini": 0.89375,
+          "sharpe": -1.2665867528073906,
+          "return_pp": -9.2973717016874,
+          "gpt_weight": 1.0,
+          "gemini_weight": 1.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2022Q1_rand4_d6d02e7e",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.85375,
+          "gemini": 0.8125,
+          "sharpe": -0.2428177429519327,
+          "return_pp": -2.9796573481008384,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.8200000000000001,
+          "gemini": 0.8375,
+          "sharpe": -0.3840243874049189,
+          "return_pp": -5.3572625856537925,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8450000000000001,
+          "gemini": 0.8458333333333333,
+          "sharpe": 0.2238611535086146,
+          "return_pp": 0.6303261215193197,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8208333333333333,
+          "gemini": 0.8333333333333334,
+          "sharpe": -0.0428050366377653,
+          "return_pp": -0.7762964641344733,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.8400000000000001,
+          "gemini": 0.8625,
+          "sharpe": -0.3655461824954672,
+          "return_pp": -3.391935580168065,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.8612500000000001,
+          "gemini": 0.81875,
+          "sharpe": -0.4822105292482178,
+          "return_pp": -6.368578232067229,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2022Q1_tech",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.85375,
+          "gemini": 0.8687499999999999,
+          "sharpe": -0.9936118664497234,
+          "return_pp": -12.444292585653775,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.5
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.85,
+          "gemini": 0.8625,
+          "sharpe": -1.031604648057884,
+          "return_pp": -13.25122476244706,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.835,
+          "gemini": 0.8541666666666666,
+          "sharpe": -1.0453912405726316,
+          "return_pp": -7.326625580168066,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8275,
+          "gemini": 0.8458333333333333,
+          "sharpe": -0.9681825110355814,
+          "return_pp": -9.686059524894125,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.8262499999999999,
+          "gemini": 0.8687499999999999,
+          "sharpe": -0.8853434801316413,
+          "return_pp": -10.126329116033608,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.5
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.8325,
+          "gemini": 0.83125,
+          "sharpe": -0.9194698466815164,
+          "return_pp": -11.236514762447069,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2022Q2_rand8_5195513f",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.8374999999999999,
+          "gemini": 0.8999999999999999,
+          "sharpe": -2.2365852174061347,
+          "return_pp": -13.259929240103288,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.8674999999999999,
+          "gemini": 0.80625,
+          "sharpe": -2.5705121820854813,
+          "return_pp": -12.82893937686464,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.81,
+          "gemini": 0.8166666666666668,
+          "sharpe": -2.4447038714964933,
+          "return_pp": -13.699424756812997,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8358333333333334,
+          "gemini": 0.8083333333333332,
+          "sharpe": -2.156661740741294,
+          "return_pp": -11.57415027352268,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.88,
+          "gemini": 0.85,
+          "sharpe": -2.4673398876889308,
+          "return_pp": -15.229881930077475,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.87,
+          "gemini": 0.8500000000000001,
+          "sharpe": -2.386110846350354,
+          "return_pp": -12.91310206683882,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2022Q3_rand12_1",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.835,
+          "gemini": 0.85625,
+          "sharpe": -0.5127875958254825,
+          "return_pp": -2.426021038305553,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.81375,
+          "gemini": 0.79375,
+          "sharpe": -0.2558285296106894,
+          "return_pp": -1.2239032459666632,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8383333333333334,
+          "gemini": 0.8208333333333333,
+          "sharpe": -0.3366444200724013,
+          "return_pp": -1.3819647177407606,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8383333333333333,
+          "gemini": 0.8458333333333333,
+          "sharpe": -0.597130732047085,
+          "return_pp": -2.3793976612888947,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.83875,
+          "gemini": 0.89375,
+          "sharpe": -0.0449779014768396,
+          "return_pp": -0.2553010383055516,
+          "gpt_weight": 1.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.81375,
+          "gemini": 0.79375,
+          "sharpe": 0.0061917880075314,
+          "return_pp": -0.0817888306444365,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2022Q3_rand3_1",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.82375,
+          "gemini": 0.84375,
+          "sharpe": -0.0201754778127892,
+          "return_pp": -0.2995383971759293,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.855,
+          "gemini": 0.85625,
+          "sharpe": 0.0141712657527535,
+          "return_pp": -0.0933183971759281,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8666666666666667,
+          "gemini": 0.8541666666666666,
+          "sharpe": -0.1744385699645877,
+          "return_pp": -0.6086394354814838,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8441666666666667,
+          "gemini": 0.85,
+          "sharpe": -0.1301405669408561,
+          "return_pp": -0.6450920766111231,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.845,
+          "gemini": 0.8687499999999999,
+          "sharpe": 0.032449616417871,
+          "return_pp": -0.0053898689500056,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.82625,
+          "gemini": 0.8375,
+          "sharpe": -0.0647536143389878,
+          "return_pp": -0.6485910383055598,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2022Q3_rand7_1",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.81375,
+          "gemini": 0.8,
+          "sharpe": 0.1296170087371894,
+          "return_pp": 0.5579304334685293,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.7887500000000001,
+          "gemini": 0.825,
+          "sharpe": 0.2724820809536848,
+          "return_pp": 1.2712589616944314,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8683333333333333,
+          "gemini": 0.8458333333333333,
+          "sharpe": -0.3126998750111502,
+          "return_pp": -1.008366925401846,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8250000000000001,
+          "gemini": 0.8291666666666666,
+          "sharpe": -0.0029310709026559,
+          "return_pp": 0.0484745463722356,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.84125,
+          "gemini": 0.84375,
+          "sharpe": 0.5563292394390189,
+          "return_pp": 2.7792367540333216,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.81875,
+          "gemini": 0.8687499999999999,
+          "sharpe": 0.4915583625911444,
+          "return_pp": 2.45780043346851,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2022Q3_rand7_2",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.7975,
+          "gemini": 0.81875,
+          "sharpe": -0.0221092373961854,
+          "return_pp": -0.1070291330629697,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.83125,
+          "gemini": 0.8,
+          "sharpe": -0.0772035426345499,
+          "return_pp": -0.5302573588703817,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8566666666666668,
+          "gemini": 0.8291666666666666,
+          "sharpe": -0.3725577965741732,
+          "return_pp": -1.573144717740739,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8174999999999999,
+          "gemini": 0.8208333333333333,
+          "sharpe": -0.168186844086028,
+          "return_pp": -0.6945976612889062,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.83875,
+          "gemini": 0.79375,
+          "sharpe": -0.0381204781728524,
+          "return_pp": -0.2346347177407296,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.85625,
+          "gemini": 0.8625,
+          "sharpe": -0.0458218294793518,
+          "return_pp": -0.4611551512092556,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2022Q4",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.8275,
+          "gemini": 0.8625,
+          "sharpe": 1.894966996276476,
+          "return_pp": 9.217245225667543,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.83125,
+          "gemini": 0.8687499999999999,
+          "sharpe": 1.615277579218674,
+          "return_pp": 8.948533668143254,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8441666666666666,
+          "gemini": 0.8416666666666667,
+          "sharpe": 1.1688582408199646,
+          "return_pp": 5.229968374636039,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8316666666666667,
+          "gemini": 0.8625000000000002,
+          "sharpe": 1.4840734859859002,
+          "return_pp": 7.529619446905432,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.83375,
+          "gemini": 0.90625,
+          "sharpe": 1.8410997511578735,
+          "return_pp": 9.886512076699116,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.8162499999999999,
+          "gemini": 0.84375,
+          "sharpe": 1.631305953634877,
+          "return_pp": 9.402623668143264,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2022Q4_rand12_2",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.8625,
+          "gemini": 0.8125,
+          "sharpe": 0.7576884712133317,
+          "return_pp": 3.762577855461277,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.80375,
+          "gemini": 0.85625,
+          "sharpe": 0.8590052166441616,
+          "return_pp": 4.498132076699112,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.835,
+          "gemini": 0.8583333333333334,
+          "sharpe": 0.9858911712738608,
+          "return_pp": 4.78150785546127,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8266666666666667,
+          "gemini": 0.85,
+          "sharpe": 0.5622318027808407,
+          "return_pp": 2.9420173362864883,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.8425,
+          "gemini": 0.8125,
+          "sharpe": 0.7991492547084602,
+          "return_pp": 4.405981557524341,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.84,
+          "gemini": 0.8062499999999999,
+          "sharpe": 0.8783289067743265,
+          "return_pp": 4.670234706492774,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2022Q4_rand7_5ec96480",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.8425,
+          "gemini": 0.8374999999999999,
+          "sharpe": 1.43627097988947,
+          "return_pp": 8.718382595873889,
+          "gpt_weight": 0.5,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.7825,
+          "gemini": 0.85,
+          "sharpe": 1.773664319144599,
+          "return_pp": 10.453959966080191,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8424999999999999,
+          "gemini": 0.8416666666666667,
+          "sharpe": 1.7369351369971855,
+          "return_pp": 8.713059412985574,
+          "gpt_weight": 0.5,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8366666666666666,
+          "gemini": 0.8416666666666667,
+          "sharpe": 1.921627761378608,
+          "return_pp": 11.47083259587387,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.8174999999999999,
+          "gemini": 0.8,
+          "sharpe": 1.8785933667539003,
+          "return_pp": 10.642230485254972,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.8362499999999999,
+          "gemini": 0.83125,
+          "sharpe": 1.5513952141753482,
+          "return_pp": 9.586242595873877,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2022Q4_tech",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.8187500000000001,
+          "gemini": 0.8687499999999999,
+          "sharpe": -0.7205445466426122,
+          "return_pp": -2.5494322123783495,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.8574999999999999,
+          "gemini": 0.84375,
+          "sharpe": -0.216624006988783,
+          "return_pp": -1.6799684763954863,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8616666666666667,
+          "gemini": 0.8666666666666667,
+          "sharpe": -0.7012230954504367,
+          "return_pp": -1.8320438038224969,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8608333333333333,
+          "gemini": 0.8625000000000002,
+          "sharpe": -0.1711844217405283,
+          "return_pp": -0.8687442890774401,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.82875,
+          "gemini": 0.85,
+          "sharpe": -0.7867689570008192,
+          "return_pp": -2.28110906340988,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.87,
+          "gemini": 0.825,
+          "sharpe": -0.3828439865158906,
+          "return_pp": -1.6692985103153042,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2023Q1",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.8362499999999999,
+          "gemini": 0.875,
+          "sharpe": -0.9883073461758948,
+          "return_pp": -2.988049588625072,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.7275,
+          "gemini": 0.81875,
+          "sharpe": -1.113597970605391,
+          "return_pp": -3.5242266958456456,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8450000000000001,
+          "gemini": 0.8541666666666666,
+          "sharpe": -1.1226679545132288,
+          "return_pp": -3.0256095886250263,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8266666666666667,
+          "gemini": 0.8541666666666666,
+          "sharpe": -1.2759284044785153,
+          "return_pp": -2.8621740525221684,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.8087500000000001,
+          "gemini": 0.85625,
+          "sharpe": -0.6159864527306109,
+          "return_pp": -1.727324463897108,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.84,
+          "gemini": 0.89375,
+          "sharpe": -0.1840044369456014,
+          "return_pp": 0.0932133041543566,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2023Q1_rand3_2",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.835,
+          "gemini": 0.85,
+          "sharpe": -0.5935067975804592,
+          "return_pp": -3.312189588625071,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.3333333333333333
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.84125,
+          "gemini": 0.8375,
+          "sharpe": -0.4978465839213132,
+          "return_pp": -3.026827356676513,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.855,
+          "gemini": 0.8333333333333334,
+          "sharpe": -0.5172297293009835,
+          "return_pp": -1.4263156236398644,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8525,
+          "gemini": 0.85,
+          "sharpe": -0.3319229309485502,
+          "return_pp": -0.7646633916913125,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.3333333333333333
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.8425,
+          "gemini": 0.8374999999999999,
+          "sharpe": -0.5244244361241021,
+          "return_pp": -2.6870889277942336,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.8574999999999999,
+          "gemini": 0.85,
+          "sharpe": -0.5322705015491067,
+          "return_pp": -2.944606695845665,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2023Q1_rand7_1",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.8362499999999999,
+          "gemini": 0.8374999999999999,
+          "sharpe": -0.6831422973812495,
+          "return_pp": -1.899567356676518,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.835,
+          "gemini": 0.84375,
+          "sharpe": -0.4933281960851378,
+          "return_pp": -1.1093073566765088,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8424999999999999,
+          "gemini": 0.8333333333333334,
+          "sharpe": -0.8269331128218956,
+          "return_pp": -1.5400782669633335,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8250000000000001,
+          "gemini": 0.8375,
+          "sharpe": -0.6709264406285618,
+          "return_pp": -1.1996889277942246,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.825,
+          "gemini": 0.84375,
+          "sharpe": -0.5847820158439536,
+          "return_pp": -1.58815446389711,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.83,
+          "gemini": 0.85625,
+          "sharpe": -0.6277885779311613,
+          "return_pp": -1.691718017507403,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2023Q1_rand9_2aba5c03",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.82,
+          "gemini": 0.88125,
+          "sharpe": 0.6069201696516588,
+          "return_pp": 3.445671982492611,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.865,
+          "gemini": 0.8187500000000001,
+          "sharpe": -0.1618196596697806,
+          "return_pp": -0.0581802494559524,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8291666666666666,
+          "gemini": 0.8458333333333333,
+          "sharpe": -0.447790839571594,
+          "return_pp": -0.9465618205736246,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8366666666666666,
+          "gemini": 0.8416666666666667,
+          "sharpe": 0.0563015433962617,
+          "return_pp": 0.9903788402572392,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.8187500000000001,
+          "gemini": 0.83125,
+          "sharpe": 0.3194438820687021,
+          "return_pp": 2.082745536102884,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.8574999999999999,
+          "gemini": 0.8625,
+          "sharpe": 0.3908507619335374,
+          "return_pp": 2.4379455361028666,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2023Q2",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.8175000000000001,
+          "gemini": 0.8125,
+          "sharpe": 1.6609016970461263,
+          "return_pp": 6.495828717552852,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.85625,
+          "gemini": 0.8125,
+          "sharpe": 2.46665379113859,
+          "return_pp": 12.664870102287008,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8566666666666668,
+          "gemini": 0.8375,
+          "sharpe": 2.2364589714891374,
+          "return_pp": 8.359895948084537,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8450000000000001,
+          "gemini": 0.8250000000000001,
+          "sharpe": 0.8446451706754934,
+          "return_pp": 3.282517435105677,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.8475,
+          "gemini": 0.84375,
+          "sharpe": 2.1096020516034946,
+          "return_pp": 9.19279297404227,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.835,
+          "gemini": 0.80625,
+          "sharpe": 2.269039587082919,
+          "return_pp": 9.362575845797576,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2023Q2_rand3_2",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.84125,
+          "gemini": 0.85625,
+          "sharpe": -0.0624752424775931,
+          "return_pp": 0.7410374351056817,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.8725,
+          "gemini": 0.8125,
+          "sharpe": 0.5052686273499714,
+          "return_pp": 2.5466960503715383,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8591666666666667,
+          "gemini": 0.8708333333333332,
+          "sharpe": 0.3900907243985558,
+          "return_pp": 2.0734847679243393,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8024999999999999,
+          "gemini": 0.8458333333333333,
+          "sharpe": 0.1916733861741455,
+          "return_pp": 1.533540511434898,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.87375,
+          "gemini": 0.8125,
+          "sharpe": 0.9391934745987468,
+          "return_pp": 4.169203076329256,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.8425,
+          "gemini": 0.84375,
+          "sharpe": 0.3293412787136415,
+          "return_pp": 2.0703130763292723,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2023Q2_rand7_1",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.82875,
+          "gemini": 0.8625,
+          "sharpe": 2.1598702183563687,
+          "return_pp": 8.122717332818706,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.84375,
+          "gemini": 0.81875,
+          "sharpe": 1.9293293075665816,
+          "return_pp": 7.736502974042262,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8166666666666668,
+          "gemini": 0.8208333333333333,
+          "sharpe": 1.8714100424223945,
+          "return_pp": 6.34113307632925,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8416666666666667,
+          "gemini": 0.8416666666666667,
+          "sharpe": 1.684283880052988,
+          "return_pp": 5.433884461063397,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.845,
+          "gemini": 0.8,
+          "sharpe": 1.8775063571128296,
+          "return_pp": 7.610704358776419,
+          "gpt_weight": 0.5,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.845,
+          "gemini": 0.84375,
+          "sharpe": 2.153625774376368,
+          "return_pp": 7.027297435105662,
+          "gpt_weight": 0.5,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2023Q2_rand8_1c8e1d3e",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.86875,
+          "gemini": 0.85625,
+          "sharpe": 0.7570788544270703,
+          "return_pp": 3.6881915893081167,
+          "gpt_weight": 0.5,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.8262499999999999,
+          "gemini": 0.85,
+          "sharpe": 0.8386186658450472,
+          "return_pp": 4.109382974042251,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8383333333333334,
+          "gemini": 0.8624999999999999,
+          "sharpe": 0.2493112189171326,
+          "return_pp": 1.7352145633504112,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8441666666666666,
+          "gemini": 0.8541666666666666,
+          "sharpe": 0.2746575485328938,
+          "return_pp": 1.845677435105681,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.83125,
+          "gemini": 0.83125,
+          "sharpe": 1.3286903759075082,
+          "return_pp": 6.2774458457975415,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.8687499999999999,
+          "gemini": 0.8125,
+          "sharpe": 0.1165316953365818,
+          "return_pp": 1.335074461063399,
+          "gpt_weight": 0.5,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2023Q4_rand3_1",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.77875,
+          "gemini": 0.8312499999999999,
+          "sharpe": 3.2751613406571987,
+          "return_pp": 9.42089314375067,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.86625,
+          "gemini": 0.85625,
+          "sharpe": 3.4041338932106284,
+          "return_pp": 10.37183986617696,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8333333333333334,
+          "gemini": 0.8375,
+          "sharpe": 2.955149048407582,
+          "return_pp": 8.00523969889815,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8475,
+          "gemini": 0.8375,
+          "sharpe": 2.320247933476709,
+          "return_pp": 6.462999665442388,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.87375,
+          "gemini": 0.8687499999999999,
+          "sharpe": 3.3970744059073783,
+          "return_pp": 10.251186521691691,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.875,
+          "gemini": 0.8625,
+          "sharpe": 1.9488030663041305,
+          "return_pp": 7.1293065551474575,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2023Q4_rand7_2",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.8562500000000001,
+          "gemini": 0.84375,
+          "sharpe": 2.358314951241495,
+          "return_pp": 9.499296555147478,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.86875,
+          "gemini": 0.83125,
+          "sharpe": 2.1149303635404624,
+          "return_pp": 9.42627317720643,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8574999999999999,
+          "gemini": 0.8375,
+          "sharpe": 1.7733113794805235,
+          "return_pp": 6.338176387868661,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8291666666666666,
+          "gemini": 0.8416666666666667,
+          "sharpe": 2.0950053817605414,
+          "return_pp": 8.416389799265438,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.8525,
+          "gemini": 0.825,
+          "sharpe": 2.1528945682861833,
+          "return_pp": 8.47148314375068,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.83125,
+          "gemini": 0.81875,
+          "sharpe": 2.1478426669827537,
+          "return_pp": 9.735536588603225,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2024Q1_rand12_1",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.84625,
+          "gemini": 0.8625,
+          "sharpe": 4.220874282286927,
+          "return_pp": 19.13929305816647,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.86375,
+          "gemini": 0.8687499999999999,
+          "sharpe": 4.86836462736293,
+          "return_pp": 24.91411305816646,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.5
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8691666666666666,
+          "gemini": 0.8375,
+          "sharpe": 4.660747354775407,
+          "return_pp": 17.362325345018135,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8508333333333334,
+          "gemini": 0.8208333333333334,
+          "sharpe": 4.736949961595943,
+          "return_pp": 18.66261228685167,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.8475,
+          "gemini": 0.8687499999999999,
+          "sharpe": 4.275990654915478,
+          "return_pp": 19.090496143425845,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.5
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.8675,
+          "gemini": 0.83125,
+          "sharpe": 4.232804703406364,
+          "return_pp": 20.21006768605551,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2024Q1_rand3_2",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.8275,
+          "gemini": 0.85,
+          "sharpe": 2.839623821370114,
+          "return_pp": 17.95670228685165,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.845,
+          "gemini": 0.8062499999999999,
+          "sharpe": 2.4777912020577793,
+          "return_pp": 13.603178430277476,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8558333333333333,
+          "gemini": 0.8625000000000002,
+          "sharpe": 2.805348503455562,
+          "return_pp": 12.57648457370329,
+          "gpt_weight": 1.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.84,
+          "gemini": 0.8416666666666667,
+          "sharpe": 2.739709695107065,
+          "return_pp": 9.707696860554949,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.8512500000000001,
+          "gemini": 0.83125,
+          "sharpe": 3.054900416271623,
+          "return_pp": 17.477064573703306,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.8374999999999999,
+          "gemini": 0.825,
+          "sharpe": 2.4398919417251963,
+          "return_pp": 20.95949228685166,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2025Q1",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.79125,
+          "gemini": 0.85625,
+          "sharpe": -2.2781461004000367,
+          "return_pp": -11.175953348600858,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.3333333333333333
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.82875,
+          "gemini": 0.85,
+          "sharpe": -2.294440492165998,
+          "return_pp": -10.547634344020596,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8483333333333333,
+          "gemini": 0.8291666666666666,
+          "sharpe": -2.1970501281864796,
+          "return_pp": -8.390190678880694,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.7675,
+          "gemini": 0.8208333333333333,
+          "sharpe": -2.3615346757521145,
+          "return_pp": -8.962190362341586,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.84,
+          "gemini": 0.85625,
+          "sharpe": -2.2422461161619314,
+          "return_pp": -12.039524344020569,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.3333333333333333
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.81375,
+          "gemini": 0.85625,
+          "sharpe": -2.1307475030116936,
+          "return_pp": -11.254266334860077,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2025Q1_rand9_b32b0911",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.84125,
+          "gemini": 0.85,
+          "sharpe": -2.169612384945391,
+          "return_pp": -12.826228009160506,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.845,
+          "gemini": 0.8875,
+          "sharpe": -1.9331398165994669,
+          "return_pp": -10.135269683460953,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8433333333333334,
+          "gemini": 0.8083333333333332,
+          "sharpe": -1.914353022719466,
+          "return_pp": -7.175847692621449,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.84,
+          "gemini": 0.8416666666666667,
+          "sharpe": -1.9809001835414768,
+          "return_pp": -7.679456697201749,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.84125,
+          "gemini": 0.8625,
+          "sharpe": -1.9374528774075912,
+          "return_pp": -9.590189683460936,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.84625,
+          "gemini": 0.79375,
+          "sharpe": -1.9918473313211191,
+          "return_pp": -11.264759683460944,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2025Q1_tech",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.86875,
+          "gemini": 0.84375,
+          "sharpe": -2.1677234547879483,
+          "return_pp": -16.760063348600873,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.84875,
+          "gemini": 0.83125,
+          "sharpe": -2.0234114509233496,
+          "return_pp": -19.02968167430043,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8558333333333333,
+          "gemini": 0.85,
+          "sharpe": -2.1678321021021745,
+          "return_pp": -14.06348502290128,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.5
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8441666666666666,
+          "gemini": 0.8249999999999998,
+          "sharpe": -2.1707394640189515,
+          "return_pp": -14.922467692621444,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.8525,
+          "gemini": 0.85,
+          "sharpe": -2.0368768057836575,
+          "return_pp": -17.65168502290128,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.5
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.8400000000000001,
+          "gemini": 0.8125,
+          "sharpe": -2.013808976803854,
+          "return_pp": -18.617803348600862,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2025Q2",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.85625,
+          "gemini": 0.83125,
+          "sharpe": 0.0104419376961998,
+          "return_pp": 0.4050548752720351,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.80125,
+          "gemini": 0.8062499999999999,
+          "sharpe": 1.1926790281881297,
+          "return_pp": 8.887310660830844,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8016666666666667,
+          "gemini": 0.8416666666666667,
+          "sharpe": 0.1058204365763618,
+          "return_pp": 1.0409061969337343,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.7816666666666667,
+          "gemini": 0.8333333333333334,
+          "sharpe": 0.0964373757483412,
+          "return_pp": 0.9483661969337408,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.80875,
+          "gemini": 0.85625,
+          "sharpe": 0.5430123857682778,
+          "return_pp": 3.634278428882346,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.86,
+          "gemini": 0.8625,
+          "sharpe": 0.8857819131506753,
+          "return_pp": 5.536109750544056,
+          "gpt_weight": 1.0,
+          "gemini_weight": 1.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2025Q2_rand12_1",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.82375,
+          "gemini": 0.875,
+          "sharpe": 0.8918559674195237,
+          "return_pp": 6.165561982492625,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.8362499999999999,
+          "gemini": 0.85,
+          "sharpe": 1.0608509684186933,
+          "return_pp": 7.813044875272025,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.84,
+          "gemini": 0.8541666666666666,
+          "sharpe": 0.890283207862412,
+          "return_pp": 5.75016396498523,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.835,
+          "gemini": 0.8458333333333332,
+          "sharpe": 0.4214148814630113,
+          "return_pp": 2.6479888402572542,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.7637499999999999,
+          "gemini": 0.8374999999999999,
+          "sharpe": 0.67443640543688,
+          "return_pp": 4.685768428882322,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.8825000000000001,
+          "gemini": 0.8625,
+          "sharpe": 1.036642843100997,
+          "return_pp": 7.425921321661735,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2025Q3",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.7949999999999999,
+          "gemini": 0.8625,
+          "sharpe": 0.8352255386069533,
+          "return_pp": 3.8413271128895135,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.8025,
+          "gemini": 0.85625,
+          "sharpe": 1.5143406336899552,
+          "return_pp": 6.343127112889517,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8591666666666665,
+          "gemini": 0.8375,
+          "sharpe": 0.5155279929389862,
+          "return_pp": 2.512979790226731,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.8000000000000002,
+          "gemini": 0.8375,
+          "sharpe": 1.1957736942463424,
+          "return_pp": 4.266277572450563,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.7887500000000001,
+          "gemini": 0.8374999999999999,
+          "sharpe": 1.1888407823692675,
+          "return_pp": 5.398340669334284,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.845,
+          "gemini": 0.875,
+          "sharpe": 0.8783114258127653,
+          "return_pp": 4.077462008002883,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        }
+      ]
+    },
+    {
+      "scenario": "scenario_2025Q3_rand12_1",
+      "candidates": [
+        {
+          "configuration": "A7 baseline",
+          "original": 0.8275,
+          "gemini": 0.84375,
+          "sharpe": 2.203710246050211,
+          "return_pp": 8.967039120892426,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A7 treatment",
+          "original": 0.84375,
+          "gemini": 0.8687499999999999,
+          "sharpe": 2.349037266318064,
+          "return_pp": 9.470082677337196,
+          "gpt_weight": 0.0,
+          "gemini_weight": 1.0
+        },
+        {
+          "configuration": "A8 baseline",
+          "original": 0.8641666666666667,
+          "gemini": 0.8375,
+          "sharpe": 1.719409128827757,
+          "return_pp": 6.294387572450579,
+          "gpt_weight": 1.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A8 treatment",
+          "original": 0.84,
+          "gemini": 0.8333333333333334,
+          "sharpe": 1.8378384514807544,
+          "return_pp": 7.005066903116269,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 baseline",
+          "original": 0.8374999999999999,
+          "gemini": 0.83125,
+          "sharpe": 2.246760683434875,
+          "return_pp": 9.12610979022675,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        },
+        {
+          "configuration": "A10 treatment",
+          "original": 0.85,
+          "gemini": 0.8125,
+          "sharpe": 2.3765963339677056,
+          "return_pp": 10.073008451558142,
+          "gpt_weight": 0.0,
+          "gemini_weight": 0.0
+        }
+      ]
+    }
+  ],
+  "tied": 7,
+  "overlap": [
+    0.15238095238095237,
+    0.05238095238095238,
+    0.2714285714285714
+  ],
+  "same_ci": [
+    0.11428571428571428,
+    0.02857142857142857,
+    0.22857142857142856
+  ],
+  "above_uniform": 26,
+  "return_pp": [
+    0.32333142890614575,
+    -0.14606261256466768,
+    0.7546314958023826
+  ],
+  "change_pp": [
+    0.8945535165836495,
+    0.28929927315660997,
+    1.5153602843614256
+  ],
+  "quarter_gain": [
+    0.12297626880187314,
+    0.05555135700249678,
+    0.19612609407873616
+  ],
+  "omit_2023Q1": [
+    0.09110742155278868,
+    0.02708872887143074,
+    0.15794816690011718
+  ]
+}

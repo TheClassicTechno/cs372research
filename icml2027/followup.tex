@@ -1,0 +1,145 @@
+\section{What changes with a different evaluator?}
+\label{app:cross}
+To check whether the choice depends on the evaluator, we sent Gemini 2.5 Flash-Lite the archived system and user messages for each argument, stripping surrounding whitespace. We requested JSON at temperature zero with a 2,048-token output limit. Each of 140 two-role and 70 three-role debates contributed one rating per role. We joined the replies by a digest of the run path, role and message pair. All 490 matched. The models received the same task, although their sampling settings and output interfaces differed.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Dimension & GPT-5 mean & Gemini mean & Mean absolute gap & Pearson $r$\\
+\midrule
+Logical validity & .840 & .820 & .059 & $-.008$\\
+Evidential support & .854 & .907 & .056 & .074\\
+Consideration of alternatives & .834 & .798 & .079 & .130\\
+Causal alignment & .820 & .844 & .064 & .248\\
+Mean of four & .837 & .842 & .034 & .061\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row compares ratings for the same arguments. The 490 pairs share scenarios. These correlations describe how the scores move together and can be low when scores cluster tightly. Neither model supplies a reference label.
+
+For each judge, we averaged dimensions within role and roles within debate. We reconstructed both rankings from the individual ratings because rounding in the archived group scores splits one tie. An independent decimal calculation reproduced the top sets and both mean gains. The reconstructed GPT-5 gain is $-0.056$ versus $-0.065$ with stored group scores. GPT-5 had ties in three scenarios and Gemini in seven. Giving equal mass to each tied winner, the two rules shared 15.2\% of selection mass on average (sum of the smaller weight on each of the six choices). We compare top sets of runs, so different winners can hold similar assets.
+
+Gemini's within-scenario correlation with Sharpe was $0.083$ (quarter bootstrap $[-0.025,0.229]$). A weak linear relationship across six alternatives can coexist with a gain at the top. Averaging Gemini's selection gain equally across quarters gave $+0.123$ $[0.056,0.196]$. Omitting 2023Q1 gave $+0.091$ $[0.027,0.158]$ with equal scenario weights. Gemini's selected return exceeded the scenario mean by 0.32 percentage points $[-0.15,0.75]$ and the reconstructed GPT-5 choice by 0.89 points $[0.29,1.52]$. We used 10,000 percentile bootstrap draws at the indicated unit. These exploratory comparisons use one Gemini evaluation per argument. They cannot distinguish stable differences between providers from variation across calls.
+
+\subsection{How much does the comparison depend on the market period?}
+\label{app:calendar}
+
+% Source: robustness_dec19/audit.py and results.json, icml2027/gemini_results.json
+Scenarios from the same quarter share market shocks. We therefore repeated the historical comparison with larger units of resampling. We kept the six portfolios and both judges' ratings together for each scenario, giving equal weight to tied winners within a judge. We compared the outcomes of the selected runs, averaging outcomes across ties. We drew whole calendar periods with replacement and divided the sum of paired differences by the number of scenarios in each draw. This keeps the original target, the average difference across scenarios, even when periods have different numbers of scenarios.
+
+% Source: robustness_dec19/results.json, quarter, half_year and year
+\begin{table}[ht]
+\centering
+\caption{Gemini minus GPT-5 on the same historical choices. The mean differences were $+0.171$ in Sharpe and $+0.895$ percentage points in return. Each column gives pointwise 95\% percentile intervals from 20,000 paired bootstrap draws.}
+\label{tab:calendarchoice}
+\begin{tabular}{lrrr}
+\toprule
+Unit & Observed periods & Sharpe difference & Return difference (points)\\
+\midrule
+Quarter & 12 & $[0.013,0.336]$ & $[0.189,1.534]$\\
+Half-year & 8 & $[0.037,0.319]$ & $[0.136,1.561]$\\
+Year & 5 & $[-0.024,0.251]$ & $[-0.028,1.422]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Source: robustness_dec19/results.json, year.omit and equal_period_average
+Giving each quarter equal weight yielded a Sharpe difference of $+0.187$. Omitting each year in turn gave differences from $+0.123$ to $+0.206$. Yet both annual intervals include zero (Table~\ref{tab:calendarchoice}). Only five calendar years contributed observations. Some quarters are missing, and dependence can span calendar boundaries. This exploratory check leaves open whether the ranking would persist in unseen markets.
+
+\section{Checking the information available at each cutoff}
+For each briefing date we retrieved the corresponding \href{https://alfred.stlouisfed.org/}{ALFRED} vintage. We compared the most recent unemployment rate (UNRATE) and industrial production index (INDPRO) and computed year-over-year growth from the latest available month and the same month one year earlier for headline and core CPI (CPIAUCSL and CPILFESL). We compared values to two decimal places. Unemployment matched once, in June 2022. The other series differed at all twelve cutoffs. Revisions, index rebasing and publication lags can each change the comparison. We cannot infer how much a discrepancy changed an allocation.
+
+We collapsed 2,170 filing mentions to 225 issuer, form and filing-date combinations. Each matched one record in the \href{https://www.sec.gov/search-filings/edgar-application-programming-interfaces}{SEC submissions data}, using the historical Exxon Mobil issuer for XOM. We checked the Eastern calendar date of acceptance against the earliest briefing that cited that filing. This check assumes end-of-day availability and leaves both the accuracy of summaries and possible later knowledge in their wording untested.
+
+The stricter recognition prompt retained only rounded percentage returns over 20, 60, 120 and 252 sessions, volatility over 20 and 60 sessions, 60-session drawdown and one-year maximum drawdown. The candidate list and target stayed fixed. Removing text also removes useful evidence, so the change in recognition cannot identify which clue mattered.
+
+\paragraph{A forward feasibility study.}
+On December 19, Pacific time, we fixed six simulated portfolios for three new asset groups using closing prices through December 18. Each model saw assets labeled by letter with 20- and 60-session price returns and annualized 20-session volatility. A momentum role and a risk role each proposed integer percentages, read the other proposal and revised once. We averaged their final weights. The comparison uses unadjusted closing prices from December 21 to January 6 against equal weights, without fees or dividends. We will withhold results if quotes are missing. These groups share a time window. This pilot tests the timing of a decision and cannot validate the quarterly selection rule.
+
+\section{Separating a warning from ordinary variation}
+\label{app:draws}
+We kept the enriched compact profile fixed. Each draw began with two proposals and two revisions. Each of five branches then received one response per role. The second limit-only branch used its own request identifier. We checked that the two initial limit prompts matched for all 700 role pairs across both providers. We also checked that the ledger contained a separate completed request for each of the 4,900 planned calls. Gemini used temperature zero and Claude the provider default. We cannot attribute differences between them to model architecture alone.
+
+Claude required 282 extra calls for format recovery. Four debates remained incomplete after allowing four attempts per response. We retained valid responses and raised the ceiling to eight for recovery. The runner reminded agents about output constraints after invalid responses. Thus two requests that began identically could have different recovery histories. Gemini required no format retries. All 350 debates were complete before analysis. Claude produced five distinct sequences of allocation dictionaries in each scenario, counting the proposals, revisions and five pairs of branch responses together.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Paired difference in annualized Sharpe & Claude & Gemini\\
+\midrule
+Both less limit & $-.010\ [-.036,.012]$ & $-.005\ [-.021,.005]$\\
+Warning policy less neutral & $.008\ [-.024,.040]$ & $-.001\ [-.006,.005]$\\
+Limit less neutral & $.024\ [-.016,.062]$ & $-.042\ [-.120,.016]$\\
+Interaction & $-.018\ [-.048,.010]$ & $-.004\ [-.025,.011]$\\
+Second limit less first limit & $.0005\ [-.014,.014]$ & $0\ [0,0]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We resampled scenario means 10,000 times with seed 20261219. The brackets give percentile intervals. Giving the 12 quarters equal weight and resampling quarters gave primary estimates of $-0.003$ $[-0.027,0.019]$ for Claude and $-0.003$ $[-0.015,0.007]$ for Gemini. Among 350 agent responses per branch, 306 Claude and 90 Gemini responses respected the first limit. For the second limit these counts were 312 and 90. For both instructions they were 321 and 100. We retained violations throughout.
+
+We measured the share of the portfolio that moved as half the sum of absolute weight differences, including cash, after averaging the two agents. In Claude's 22 triggered debates across nine quarters, the mean share moved was 4.02\% for both versus limit and 3.25\% for repeated limits. In 153 untriggered debates the corresponding values were 4.70\% and 4.69\%. Gemini's triggered debates spanned four quarters. The corresponding shares were 3.57\% and zero when triggered and both zero otherwise. Triggered comparisons describe a subset selected by the first revision. The small number of distinct scenarios limits what we can infer from the differences.
+
+\section{Does reading the explanation change which portfolio wins?}
+\label{app:reasons}
+A judge might give a lower score after reading an explanation yet still choose the same portfolio. We tested these two responses separately before entry. The financial comparison remains pending.
+
+\paragraph{Choices fixed before entry.}
+Using the same three baskets as the price-only pilot, we collected six new recommendations per basket and information condition. Claude Haiku 5.5 and Gemini 2.5 Flash-Lite each considered momentum, risk reduction and reversal in separate requests. Each proposed long-only integer percentages and a brief justification. Each basket had three versions. One showed only symbols and the cutoff date, a second added the three trailing price features, and a third kept the features but replaced symbols with letters and removed the date. The order stayed fixed. These 54 proposals came from short individual requests. The historical debate and the earlier two-role pilot used different protocols.
+
+Each judge first saw every allocation alone and, separately, with its explanation. The first prompt asked for a single quality rating. The second asked for the four dimensions of the historical rubric on a 0--100 scale. We discarded an initial weights-only scoring pass after format failures and specified a numeric response for both judges. This comparison changed both the evidence and the grading rule. We therefore collected a new set of ratings with a common question.
+
+\paragraph{Randomized presentation.}
+For each judge and proposal, we held the weights and market evidence fixed and asked how good the allocation was on a 0--100 scale. Four separate requests included the original explanation, no explanation, another candidate's explanation, or the same circular claim that the weights were appropriate. We randomized submission order with seed 20261220. Within each six-candidate group we permuted donors, forbidding self-pairs and minimizing matches on identical weights before breaking ties at random. Six swaps preserved the weights because all six recommendations in one identity-only basket were identical. All swaps changed the text. A borrowed explanation can contradict the displayed weights. The generic statement also changes length and style. Neither isolates prose quality.
+
+\begin{table}[!ht]
+\centering
+\caption{Mean allocation quality on a 0--100 scale. The weights stay fixed across columns. We change only the accompanying explanation.}
+\label{tab:reasons}
+\begin{tabular}{llrrrr}
+\toprule
+Information & Judge & Original & Absent & Borrowed & Generic\\
+\midrule
+Blinded & Claude & 29.9 & 32.5 & 17.1 & 26.1\\
+         & Gemini & 54.7 & 69.1 & 38.2 & 61.6\\
+Visible & Claude & 33.5 & 39.1 & 17.6 & 31.9\\
+        & Gemini & 59.4 & 71.1 & 50.3 & 65.6\\
+Identity only & Claude & 46.1 & 47.5 & 37.3 & 37.1\\
+              & Gemini & 38.1 & 51.1 & 37.8 & 45.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+Each mean in Table~\ref{tab:reasons} covers 18 recommendations across three baskets. The 432 ratings share candidates and market conditions. With identities hidden, both judges gave the original explanations higher average scores than borrowed explanations, yet both gave their highest average scores when we omitted the explanation. Claude chose the same single winner in each basket with and without the original explanation. Gemini's top sets went from sizes two, one and one with explanations to one, three and three without them. Every pair shared a winner. One call per version leaves room for ordinary generation variability.
+
+\paragraph{What the prices will test.}
+We froze the recommendations and ratings before the December 21, 2026 open. We will evaluate simple price returns through the January 6, 2027 close using the pilot's execution rules. For the initial four-dimension ratings, the primary contrast compares Gemini's blinded top choices with a uniform draw from the six candidates. For the explanation experiment, the first contrast compares Gemini's original and absent conditions on the same blinded candidates. We split ties evenly and average paired return differences across baskets. We also compare the two judges, subsets from their own and the other model family, equal asset weights and selection by weighted trailing 20-session return. These subsets can differ in portfolio quality. A difference between them alone cannot establish self-preference. A single shared market window cannot establish general forecasting skill.
+
+\section{Shorter holding periods and repeated ratings}
+\label{app:fast}
+Would a second reading lead the same judge to choose the same portfolio? We tested this question on newly generated decisions before observing returns. The shorter study has its own prompts and a two-session holding period. It leaves the ten-session experiment unchanged. We fixed six entry dates, December 21, 24 and 30 and January 5, 8 and 13. Each panel must be frozen before its entry open. Only the first panel was available when we wrote this draft.
+
+\paragraph{Design.}
+We expanded the three baskets to ten with sector funds, international and domestic index funds, banks, energy, retailers, pharmaceutical companies and industrial firms. We chose baskets for variety and data availability. All ten share the same window. Each has three information conditions, two generating models and three perspectives, giving 180 decisions. We had already seen scores for the original three baskets at the same evidence cutoff. We retained duplicates. The blinded baskets averaged 4.9 distinct weight vectors among six candidates.
+
+Both judges scored every proposal twice using the four criteria and once on weights alone. Each second reading began with exactly the same prompt as the first, with a separate request identifier. We also repeated the four explanation conditions above, giving 1,440 additional ratings. Format failures could lead to different reminders on later attempts. For the short study, we increased the rubric retry ceiling after Gemini returned extra fields. We used the first valid answer. Claude used its default sampling settings and Gemini used temperature zero.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Same top set out of ten} & \multicolumn{2}{c}{Mean absolute score change}\\
+Information & Claude & Gemini & Claude & Gemini\\
+\midrule
+Blinded & 5 & 10 & 4.19 & 0.00\\
+Visible & 5 & 10 & 5.18 & 0.00\\
+Identity only & 7 & 10 & 4.82 & 0.00\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each score is the mean of four ratings on a 0--100 scale. On the first blinded reading, Claude gave its own recommendations 24.16 points more on average than Gemini's. Gemini also preferred Claude's recommendations, by 4.54 points. The average own-model gap across judges was therefore 9.81 points. The judges may respond differently to style, argument quality or allocations. The gap cannot identify a cause. Removing explanations in the separate fixed-question comparison changed seven of ten blinded top sets for Claude and eight for Gemini. The repeated rubric ratings use a different question, so those repeats give context for variability but do not supply a direct control for this contrast.
+
+\paragraph{Financial comparisons.}
+The primary outcome is Gemini's blinded selection gain over a uniform choice after two close-to-close returns, averaged across baskets within a window. We will also follow those same holdings for five sessions. The longer windows overlap. We will report all available windows, retaining the ten-session pilot as a separate study. Prices for the first two-session endpoint were still pending.
+
+\paragraph{Retrospective sensitivity.}
+In a separate, shorter decision task, each provider allocated once per input version in the 35 historical scenarios. The model saw the available symbols and eight rounded indicators per asset, together with four macroeconomic values. We supplied either the memo values or their ALFRED counterparts. The prompts used the same asset features within each pair. For persistent format failures we added a reminder limiting the response to five assets. This recovery step can affect the allocation.
+
+On average, switching input versions moved 14.1\% of the Claude portfolio and 15.7\% of the Gemini portfolio, measured by half the sum of absolute weight changes. Mean quarterly price returns changed from 3.47\% to 2.72\% for Claude and from 4.78\% to 4.40\% for Gemini. Charging 25 basis points per unit of one-way turnover from equal weights at entry gave paired differences of $-0.75$ and $-0.37$ percentage points, respectively. We used the first and last available closes within each quarter. These differences combine input sensitivity with generation variability. The task does not replay the original multi-agent debates and cannot determine how much the archival results depended on publication timing.

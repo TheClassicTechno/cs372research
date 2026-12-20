@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Macro Market State Builder — Quarter-Aware, No-Leak.
+Macro Market State Builder — Quarter-End FRED Vintages.
 
 Builds general macro economic state (rates, inflation, vol) as-of a
-specific quarter end. No ticker-specific data. Backtest safe.
+specific quarter end. No ticker-specific data. Other sources require separate availability checks.
 
 Output:
   data-pipeline/macro/data/macro_{YEAR}_{QUARTER}.json
@@ -137,6 +137,9 @@ class FredClient:
             "file_type": "json",
             "observation_start": iso(start),
             "observation_end": iso(end),
+            # Observation dates alone do not establish publication dates.
+            "realtime_start": iso(end),
+            "realtime_end": iso(end),
         }
         try:
             with _fred_lock:
@@ -154,6 +157,8 @@ class FredClient:
             tqdm.write(f"    FAIL FRED {series_id} — HTTP {status} (check API key?)")
             return pd.Series(dtype=float)
         js = r.json()
+        if any(js.get(k) != iso(end) for k in ("realtime_start", "realtime_end")):
+            raise ValueError(f"Missing or wrong FRED vintage for {series_id}")
         obs = js.get("observations", [])
         if not obs:
             tqdm.write(f"    WARN FRED {series_id} — no observations returned")
@@ -161,6 +166,9 @@ class FredClient:
         dates = []
         vals = []
         for o in obs:
+            if not (o["realtime_start"] <= iso(end) <= o["realtime_end"]
+                    and iso(start) <= o["date"] <= iso(end)):
+                raise ValueError(f"Out-of-window observation for {series_id}")
             dates.append(pd.to_datetime(o["date"]))
             try:
                 vals.append(float(o["value"]))
@@ -171,7 +179,7 @@ class FredClient:
     def value_on_or_before(self, series: pd.Series, date: dt.date) -> Optional[float]:
         if series.empty:
             return None
-        eligible = series[series.index <= pd.to_datetime(date)]
+        eligible = series[series.index <= pd.to_datetime(date)].dropna()
         if eligible.empty:
             return None
         return safe_float(eligible.dropna().iloc[-1])
@@ -198,6 +206,17 @@ def yf_history(ticker: str, start: dt.date, end: dt.date) -> pd.DataFrame:
 # Layer 1 (Macro)
 # ----------------------------
 
+def monthly_yoy(series: pd.Series, cutoff: dt.date) -> Optional[float]:
+    # The last published observation can lag the cutoff by more than a month.
+    valid = series[series.index <= pd.Timestamp(cutoff)].dropna().sort_index()
+    if valid.empty:
+        return None
+    prior = valid.get(valid.index[-1] - pd.DateOffset(years=1))
+    if prior is None or prior == 0:
+        return None
+    return safe_float((valid.iloc[-1] / prior - 1) * 100)
+
+
 def build_layer1_macro(fred: FredClient,
                        year: int,
                        quarter: str,
@@ -206,7 +225,7 @@ def build_layer1_macro(fred: FredClient,
 
     q_end = q_end_dates(year)[quarter]
     prev_q = prev_q_end(quarter, year)
-    yoy_date = dt.date(q_end.year - 1, q_end.month, q_end.day)
+
 
     series_ids = {
         "FF": "DFF",
@@ -242,6 +261,8 @@ def build_layer1_macro(fred: FredClient,
     def val(k, d):
         return fred.value_on_or_before(pulled[k], d)
 
+    if any(v.dropna().empty for v in pulled.values()):
+        raise ValueError("Incomplete FRED vintage. Check series availability before use.")
     y10 = val("10Y", q_end)
     y2 = val("2Y", q_end)
     curve = None if y10 is None or y2 is None else y10 - y2
@@ -251,6 +272,8 @@ def build_layer1_macro(fred: FredClient,
         "year": year,
         "quarter": quarter,
         "asof": iso(q_end),
+        "last_observation": {k: v.dropna().index.max().date().isoformat()
+                             for k, v in pulled.items()},
         "metrics": {
             "FF": {"value": val("FF", q_end)},
             "2Y": {"value": y2, "delta_bps_qoq": bps(val("2Y", prev_q), y2)},
@@ -258,8 +281,8 @@ def build_layer1_macro(fred: FredClient,
             "30Y": {"value": val("30Y", q_end)},
             "CURVE": {"value": curve},
             "REAL10": {"value": val("REAL10", q_end)},
-            "CPI_YOY": {"value": None if val("CPI", yoy_date) is None else (val("CPI", q_end)/val("CPI", yoy_date)-1)*100},
-            "CORE_YOY": {"value": None if val("CORE", yoy_date) is None else (val("CORE", q_end)/val("CORE", yoy_date)-1)*100},
+            "CPI_YOY": {"value": monthly_yoy(pulled["CPI"], q_end)},
+            "CORE_YOY": {"value": monthly_yoy(pulled["CORE"], q_end)},
             "INDPRO": {"value": val("INDPRO", q_end)},
             "HY_OAS": {"value": val("HY", q_end)},
             "UNRATE": {"value": val("UNRATE", q_end)},
@@ -292,7 +315,9 @@ def build_layer4_vol(fred: FredClient,
         vix = f_vix.result()
     except Exception as e:
         tqdm.write(f"    FAIL FRED VIXCLS — {type(e).__name__}: {e}")
-        vix = pd.Series(dtype=float)
+        raise ValueError("VIX vintage request failed") from e
+    if vix.dropna().empty:
+        raise ValueError("Missing VIX vintage")
     try:
         spy = f_spy.result()
     except Exception as e:
@@ -347,7 +372,8 @@ def build_macro_state(year: int,
     fred = FredClient(api_key=fred_key)
 
     doc = {
-        "schema_version": "macro_state_v4_quarter_aware",
+        "schema_version": "macro_state_v5_fred_vintage",
+        "fred_vintage": iso(q_end),
         "generated_at_utc": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
         "year": year,
         "quarter": quarter,
@@ -376,7 +402,7 @@ def build_macro_state(year: int,
                 doc["layers"][name] = future.result()
             except Exception as e:
                 tqdm.write(f"  FAIL layer {name} — {type(e).__name__}: {e}")
-                doc["layers"][name] = {"error": str(e)}
+                raise RuntimeError(f"Cannot save incomplete macro layer {name}") from e
 
     print(f"All layers complete.")
     return doc
