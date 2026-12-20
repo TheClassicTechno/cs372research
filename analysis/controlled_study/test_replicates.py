@@ -27,3 +27,15 @@ class Replicates(unittest.TestCase):
             ask.assert_not_called()
             with self.assertRaises(ValueError):
                 draw(0)
+
+    def test_duplicate_cap(self):
+        with TemporaryDirectory() as folder, patch.object(controlled, "system", return_value="role"), \
+                patch.object(controlled, "blocks", return_value={"X": "data"}), \
+                patch.object(controlled, "ask", return_value={"weights": {"X": 100}}) as ask:
+            controlled.run((0,"example","memo","test"), replicate=1, out_dir=folder, matched=True)
+            calls = {c.args[2]: c.args[1] for c in ask.call_args_list}
+            self.assertEqual(len(calls), 14)
+            for tag in calls:
+                if "-cap-" in tag:
+                    self.assertEqual(calls[tag], calls[tag.replace("-cap-", "-cap2-")])
+            self.assertEqual(sum("-cap2-" in tag for tag in calls), 2)

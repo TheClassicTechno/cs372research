@@ -48,11 +48,13 @@ def meanpair(pair):
     return {k: (a.get(k, 0) + b.get(k, 0)) / 2 for k in a.keys() | b.keys()}
 
 
-def run(case, *, replicate=None, out_dir=None):
+def run(case, *, replicate=None, out_dir=None, matched=False):
     # Keep the original execution path for legacy replay. For new draws, the
     # replicate ID separates cached requests without changing prompt text.
     if replicate is not None and (type(replicate) is not int or replicate < 1 or out_dir is None):
         raise ValueError("Positive replicate ID and separate output directory required")
+    if matched and replicate is None:
+        raise ValueError("Matched study requires a replicate")
     i, s, text, m = case
     stocks = blocks(text)
     assets = sorted(stocks) + ["_CASH_"]
@@ -79,7 +81,7 @@ def run(case, *, replicate=None, out_dir=None):
 
     def response(role, tier, stage, suffix, context):
         base = system(role, tier, stage) + "\n" + data + "\n" + context + fmt
-        for retry in range(4):
+        for retry in range(8 if matched else 4):
             try:
                 ans = ask(
                     m,
@@ -97,6 +99,9 @@ def run(case, *, replicate=None, out_dir=None):
 
     order = ["standard", "enriched_intense"]
     random.Random(s).shuffle(order)
+    if matched:
+        order = ["enriched_intense"]
+        tag = "matched-" + tag
     for tier in order:
         result = out[tier] = {}
         try:
@@ -128,9 +133,11 @@ def run(case, *, replicate=None, out_dir=None):
             p, q = js(*result["proposal"]), js(*result["revision"])
             result.update(initial_js=p, revised_js=q)
             arms = list(ARMS)
-            random.Random(s).shuffle(arms)
+            if matched:
+                arms.append("cap2")
+            random.Random(s + str(replicate) if matched else s).shuffle(arms)
             for arm in arms:
-                flags = conditions(arm, p, q)
+                flags = conditions("cap" if arm == "cap2" else arm, p, q)
                 ins = "Recheck your revision once."
                 if flags["nudge"]:
                     ins += " Reconsider whether agreement with your peer displaced independent evidence."
