@@ -250,6 +250,10 @@ The archived macro builder filtered economic observations by the period they des
 
 We repeated the analysis after removing that quarter. Across 31 scenarios, the within-scenario correlation with Sharpe was $-0.038$ (quarter bootstrap interval $[-0.217,0.105]$). The mean selection gain was $-0.050$ (scenario interval $[-0.160,0.056]$). Omitting each of the 12 quarters in turn gave mean gains from $-0.088$ to $-0.041$. We then checked four economic fields against ALFRED at every cutoff. Of 48 comparisons, 47 differed, with at least one discrepancy in each quarter. Revisions can also explain differences. By contrast, all 225 distinct filing references matched SEC records accepted by the briefing date. We treat all portfolio results as retrospective comparisons and make no claim of real-time forecasting performance.
 
+% Source: extensions_dec20/results.json and pilot.py, paired evaluator contrast
+\paragraph{Does the evaluator gap depend on that quarter?}
+We averaged Sharpe across each judge's tied winners and subtracted GPT-5's selected Sharpe from Gemini's in each scenario. Dropping 2023Q1 reduced the average gap from $+0.171$ to $+0.131$. Across the remaining 31 scenarios, a 95\% percentile interval from 20,000 draws of whole calendar years was $[-0.051,0.194]$. We gave each sampled scenario equal weight. With only five years, the direction remains uncertain. Requiring all four economic fields to match their historical vintages left no scenarios to compare.
+
 \paragraph{Issuer recognition.}
 Even a briefing with every explicit ticker removed may describe a distinctive company. We tested how much an agent could recover from a single issuer's evidence.
 
