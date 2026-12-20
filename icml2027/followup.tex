@@ -87,3 +87,34 @@ Each mean in Table~\ref{tab:reasons} covers 18 recommendations across three bask
 
 \paragraph{What the prices will test.}
 We froze the recommendations and ratings before the December 21, 2026 open. We will evaluate simple price returns through the January 6, 2027 close using the pilot's execution rules. For the initial four-dimension ratings, the primary contrast compares Gemini's blinded top choices with a uniform draw from the six candidates. For the explanation experiment, the first contrast compares Gemini's original and absent conditions on the same blinded candidates. We split ties evenly and average paired return differences across baskets. We also compare the two judges, subsets from their own and the other model family, equal asset weights and selection by weighted trailing 20-session return. These subsets can differ in portfolio quality. A difference between them alone cannot establish self-preference. A single shared market window cannot establish general forecasting skill.
+
+\section{Shorter holding periods and repeated ratings}
+\label{app:fast}
+Would a second reading lead the same judge to choose the same portfolio? We tested this question on newly generated decisions before observing returns. The shorter study has its own prompts and a two-session holding period. It leaves the ten-session experiment unchanged. We fixed six entry dates, December 21, 24 and 30 and January 5, 8 and 13. Each panel must be frozen before its entry open. Only the first panel was available when we wrote this draft.
+
+\paragraph{Design.}
+We expanded the three baskets to ten with sector funds, international and domestic index funds, banks, energy, retailers, pharmaceutical companies and industrial firms. We chose baskets for variety and data availability. All ten share the same window. Each has three information conditions, two generating models and three perspectives, giving 180 decisions. We had already seen scores for the original three baskets at the same evidence cutoff. We retained duplicates. The blinded baskets averaged 4.9 distinct weight vectors among six candidates.
+
+Both judges scored every proposal twice using the four criteria and once on weights alone. Each second reading began with exactly the same prompt as the first, with a separate request identifier. We also repeated the four explanation conditions above, giving 1,440 additional ratings. Format failures could lead to different reminders on later attempts. For the short study, we increased the rubric retry ceiling after Gemini returned extra fields. We used the first valid answer. Claude used its default sampling settings and Gemini used temperature zero.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Same top set out of ten} & \multicolumn{2}{c}{Mean absolute score change}\\
+Information & Claude & Gemini & Claude & Gemini\\
+\midrule
+Blinded & 5 & 10 & 4.19 & 0.00\\
+Visible & 5 & 10 & 5.18 & 0.00\\
+Identity only & 7 & 10 & 4.82 & 0.00\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each score is the mean of four ratings on a 0--100 scale. On the first blinded reading, Claude gave its own recommendations 24.16 points more on average than Gemini's. Gemini also preferred Claude's recommendations, by 4.54 points. The average own-model gap across judges was therefore 9.81 points. The judges may respond differently to style, argument quality or allocations. The gap cannot identify a cause. Removing explanations in the separate fixed-question comparison changed seven of ten blinded top sets for Claude and eight for Gemini. The repeated rubric ratings use a different question, so those repeats give context for variability but do not supply a direct control for this contrast.
+
+\paragraph{Financial comparisons.}
+The primary outcome is Gemini's blinded selection gain over a uniform choice after two close-to-close returns, averaged across baskets within a window. We will also follow those same holdings for five sessions. The longer windows overlap. We will report all available windows, retaining the ten-session pilot as a separate study. Prices for the first two-session endpoint were still pending.
+
+\paragraph{Retrospective sensitivity.}
+In a separate, shorter decision task, each provider allocated once per input version in the 35 historical scenarios. The model saw the available symbols and eight rounded indicators per asset, together with four macroeconomic values. We supplied either the memo values or their ALFRED counterparts. The prompts used the same asset features within each pair. For persistent format failures we added a reminder limiting the response to five assets. This recovery step can affect the allocation.
+
+On average, switching input versions moved 14.1\% of the Claude portfolio and 15.7\% of the Gemini portfolio, measured by half the sum of absolute weight changes. Mean quarterly price returns changed from 3.47\% to 2.72\% for Claude and from 4.78\% to 4.40\% for Gemini. Charging 25 basis points per unit of one-way turnover from equal weights at entry gave paired differences of $-0.75$ and $-0.37$ percentage points, respectively. We used the first and last available closes within each quarter. These differences combine input sensitivity with generation variability. The task does not replay the original multi-agent debates and cannot determine how much the archival results depended on publication timing.

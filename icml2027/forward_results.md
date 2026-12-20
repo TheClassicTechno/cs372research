@@ -28,7 +28,7 @@ After the January 6 close and before the January 7 open, prepare the next inputs
     python analysis/rank_outcomes.py prepare 2027-01-06 "$PRIVATE/inputs2"
     python analysis/controlled_study/forward_rank.py "$PRIVATE/inputs2/report.json" icml2027/ranking_2027-01-06.json --live
 
-Repeat for cutoff 2027-01-22 before January 25. Evaluate the two later windows with their cutoff dates after the January 22 and February 8 closes. Verify future file hashes against their pre-entry commits. No future run is scheduled. The calendar uses the [NYSE holiday schedule](https://www.nyse.com/trade/hours-calendars) for these windows.
+Repeat for cutoff 2027-01-22 before January 25. Evaluate the two later windows with their cutoff dates after the January 22 and February 8 closes. Verify future file hashes against their pre-entry commits. The [accelerated job](fast/README.md) now covers the January 6 evaluation. The two later ten-session runs remain optional. The calendar uses the [NYSE holiday schedule](https://www.nyse.com/trade/hours-calendars) for these windows.
 
 ## Fixed-question follow-up
 
@@ -36,4 +36,4 @@ The [randomized design](rationale_protocol.md) was recorded in 0e0baff before ra
 
 Run python analysis/score_reasons.py from the repository root for score differences and top sets. The existing January 6 evaluation command now also checks the hash of the explanation ratings. Its rationale section gives original-minus-control differences in selected price returns, split evenly across tied winners. Its summary section includes same-family and cross-family gains over separate three-candidate pools. A family difference can reflect candidate quality.
 
-In the blinded baskets, omitting the explanation changed all three Gemini top sets through ties. None lost all its original winners. Claude kept the same single winner in each basket. Effects on returns are pending. The forward windows beyond January 6 remain unscheduled and the new explanation module is specific to the first window.
+In the blinded baskets, omitting the explanation changed all three Gemini top sets through ties. None lost all its original winners. Claude kept the same single winner in each basket. Effects on returns are pending. The additional ten-session windows beyond January 6 remain unscheduled and the new explanation module is specific to the first window.
