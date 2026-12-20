@@ -32,7 +32,7 @@ The baseline uses the same scenario and roles as its treatment. The two runs can
 \clearpage
 \section{Rescoring and selection}
 \label{app:repeat}
-The second evaluation replayed the saved system and user messages for all 490 role audits through GPT-5 (returned version \texttt{gpt-5-2025-08-07}, medium reasoning effort, 12{,}000 completion tokens maximum, no temperature override). The endpoint and output ceiling differed from the original requests. The original group scores were stored to four decimal places. Rounding the second scores to the same precision still gives 17 identical top sets in 35 scenarios. Only the audit changed. The A10 agents never responded to the fresh scores.
+The second evaluation replayed the saved system and user messages for all 490 role audits through GPT-5 (returned version \texttt{gpt-5-2025-08-07}, medium reasoning effort, 12{,}000 completion tokens maximum, no temperature override). The endpoint and output ceiling differed from the original requests. The original group scores were stored to four decimal places. Rounding the second scores to the same precision still gives 17 identical top sets in 35 scenarios. Rebuilding the original means from the individual role scores exposes one additional tie. Two means of 0.86875 had been stored as 0.8687 and 0.8688. Using unrounded means gives a selection gain of $-0.056$ $[-0.153,0.035]$, with the same 14 positive gains and 17 unchanged top sets. Only the audit changed. The A10 agents never responded to the fresh scores.
 
 \input{rescore}
 
@@ -112,6 +112,9 @@ For proposal weights $p,q$ and midpoint $m=(p+q)/2$, we used $J(p,q)=[D_{\rm KL}
 For $W-N$, $C-N$ and $(B-C)-(W-N)$ we used 10{,}000 random scenario sign flips, two-sided absolute sums, a plus-one correction and Holm adjustment within provider. Adjusted values were $(0.770,0.895,0.770)$ for Claude and $(1.000,0.847,1.000)$ for Gemini. Shared quarters make the sign symmetry and independence assumptions uncertain. We treat these tests as exploratory. The comparison of a neutral retry with no retry and the split by trigger are descriptive.
 
 \clearpage
+\subsection{Sensitivity to the briefing date}
+Omitting 2023Q1 also leaves 31 compact comparisons per provider. The combined-minus-limit contrast becomes $+0.00006$ for Claude and $+0.00177$ for Gemini, with three and six triggered debates, respectively. The Gemini point estimate changes sign. These small averages depend on very few cases. For the allocation comparison we treat missing weights as zero and count portfolios as different when half the sum of absolute weight differences exceeds $10^{-10}$.
+
 \subsection{Execution and cost accounting}
 For asset weights $w_j$ averaged across the two roles, cash $c$ and daily closes $P_{jt}$, we computed
 \[

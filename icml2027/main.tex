@@ -21,7 +21,7 @@ Scoring and Revising Multi-Agent Debates}
 ]
 \printAffiliationsAndNotice{}
 \begin{abstract}
-Can an evaluator that reads a debate help select a portfolio before the outcome is known? We compare six decisions in each of 35 historical market scenarios. Within scenarios, reasoning scores correlated weakly with subsequent Sharpe ratios ($r=-0.02$, 95\% bootstrap interval $[-0.16,0.12]$). The highest-scoring choice beat the mean Sharpe of the six alternatives in 14 scenarios. When the same evaluator scored the debates again, the top set changed in 18 scenarios. We also tested whether a warning about premature agreement improves revisions when agents already face a limit on allocation changes. In a separate experiment with two model providers, the warning rarely appeared and average differences were small. The results give little support for selecting portfolios by this rubric and leave open how agents respond when a warning actually appears.
+Can an evaluator that reads a debate help select a portfolio before the outcome is known? We compare six decisions in each of 35 retrospective market simulations. A data audit found a release-date error, so we interpret the results as comparisons within the simulation. Within scenarios, reasoning scores correlated weakly with subsequent Sharpe ratios ($r=-0.02$, 95\% bootstrap interval $[-0.16,0.12]$). The highest-scoring choice beat the mean Sharpe of the six alternatives in 14 scenarios. When the same evaluator scored the debates again, the top set changed in 18 scenarios. We also tested whether a warning about premature agreement improves revisions when agents already face a limit on allocation changes. In a separate experiment with two model providers, the warning rarely appeared and average differences were small. The results give little support for selecting portfolios by this rubric and leave open how agents respond when a warning actually appears.
 \end{abstract}
 
 \section{Introduction}
@@ -29,7 +29,7 @@ Suppose six teams read the same market briefing. Each recommends an allocation a
 
 The distinction between auditing an argument and choosing an action matters whenever a system uses feedback to decide which answer to keep. A team might give a careful account of rising interest rates but place too much weight on one stock. Another might give a thin explanation for an allocation that gains because of unexpected news. A subsequent return measures the consequence of the decision in one market. It cannot settle which interest-rate argument was sound.
 
-We study this distinction using 210 debates about quarterly portfolios. In each scenario, six teams face the same opportunities and the same subsequent prices. This structure lets us ask whether scores distinguish alternatives available at the time of choice. We also have a second evaluation of the same debates. That gives a way to check whether the evaluator selects the same portfolios twice, even if its average score barely moves.
+We study this distinction using 210 debates about quarterly portfolios. In each scenario, six teams face the same opportunities and the same subsequent prices. This structure lets us ask whether scores distinguish alternatives in the historical simulation. We also have a second evaluation of the same debates. That gives a way to check whether the evaluator selects the same portfolios twice, even if its average score barely moves.
 
 A second use of feedback is to change a decision before executing it. In the original debates, a sharp fall in disagreement could prompt agents to reconsider their positions. The same message limited how much they could trade. Either instruction might matter. We therefore ran a separate experiment in which the agents always got another chance to revise. We varied the two instructions independently.
 
@@ -52,7 +52,7 @@ Socratic prompting asks a model to examine the steps behind an answer \citep{cha
 TradingAgents assigns specialized roles to models in a financial decision process \citep{xiao2025tradingagentsmultiagentsllmfinancial}. We use specialization to obtain multiple recommendations about a common decision. The historical setting makes the outcome observable but creates a risk that the model recognizes past events. \citet{glasserman2023bias} distinguish knowledge of later returns from the influence of familiar company names. \citet{lopez2025memorization} find that models can recover masked entities from context. We test that risk on the evidence our agents receive.
 
 \section{Six decisions in the same market}
-A scenario fixes a quarter, the eligible securities and a briefing based on the preceding quarter. Changing the portfolio while holding these inputs fixed gives a direct comparison under one realized sequence of prices.
+A scenario fixes a quarter, the eligible securities and a briefing labeled with the preceding quarter. We found a release-date error in these inputs (Section~\ref{sec:dates}). Changing the portfolio while holding these inputs fixed gives a direct comparison under one realized sequence of prices.
 
 \subsection{From evidence to allocations}
 The 35 scenarios cover 12 distinct quarters from 2021Q4 through 2025Q3. The design emphasizes 2022, so market periods receive unequal weight. Briefings combine macroeconomic indicators, filings, price histories, news sentiment and earnings commentary \citep{SEC_EDGAR_API,yahoofinance,finnhub_api}. Each quantitative item has an identifier. An agent can cite a specific return series in a claim, state what would overturn the claim and link the claim to a position. Appendix~\ref{app:prompts} gives the templates and a sample memo.
@@ -217,12 +217,23 @@ We computed the trigger before branching. This keeps the initial debate fixed ac
 \paragraph{How often did the arms differ?}
 Only 3 Claude debates and 7 Gemini debates triggered the warning. For the others, both arms in the primary comparison received identical instructions in separate calls. Even the same request can produce different allocations. Among the 32 untriggered Claude scenarios, the mean difference was $+0.008$ in Sharpe. Among the three triggered cases it was $-0.025$. The corresponding Gemini means were zero and $-0.026$. These small subsets offer little precision.
 
+To check how much two calls can differ even without a warning, we compared the final mean allocations in the two arms. They differed in 28 of 32 untriggered Claude cases and none of 28 untriggered Gemini cases. Among triggered debates the counts were 2 of 3 and 2 of 7, respectively. Only one scenario triggered both providers. A change between calls alone is weak evidence that the warning caused the change.
+
 The limit also varied in practice. Under the limit alone, 60 of 70 Claude revisions and 18 of 70 Gemini revisions stayed within bounds. Under both instructions the counts were 62 and 20. Excluding violations would select agents according to how they responded to treatment. Keeping them means that the experiment evaluates an instruction, with no guarantee that exposure actually changed as requested.
 
 \paragraph{What did the warning add?}
 The panel averages were close to zero for both providers (Table~\ref{tab:new}). In particular, the small positive Claude average combines a negative change in the three triggered cases with positive variation elsewhere. It would be misleading to attribute that average to persuasion by the warning. The data cannot establish how well a binding limit would work or how agents would respond on a larger sample of convergent debates.
 
-\section{Can agents identify the companies?}
+\section{What could the agents have known?}
+\label{sec:dates}
+Two routes can expose a model to information unavailable at the decision date. A briefing can include a statistic before its public release. A model can also recognize an event from training even when the briefing is accurate.
+
+\paragraph{Publication dates.}
+The archived macro builder filtered economic observations by the period they describe. It did not request the data vintage available at the cutoff. In four scenarios for 2023Q1, all 56 proposal prompts across 24 runs included a briefing dated December 31, 2022 with unemployment at 3.5\%. The latest published figure then was 3.7\% for November. The Bureau of Labor Statistics published the December figure of 3.5\% on January 6 \citep{blsNov22,blsDec22}.
+
+We repeated the analysis after removing that quarter. Across 31 scenarios, the within-scenario correlation with Sharpe was $-0.038$ (quarter bootstrap interval $[-0.217,0.105]$). The mean selection gain was $-0.050$ (scenario interval $[-0.160,0.056]$). Omitting each of the 12 quarters in turn gave mean gains from $-0.088$ to $-0.041$. This sensitivity check cannot certify the remaining briefings. We treat all portfolio results as retrospective comparisons and make no claim of real-time forecasting performance.
+
+\paragraph{Issuer recognition.}
 Even a briefing with every explicit ticker removed may describe a distinctive company. We tested how much an agent could recover from a single issuer's evidence.
 
 For each scenario we sampled one available issuer and gave both models a shuffled list of eligible names as ticker symbols. We replaced known company names, aliases and tickers in the passage with scenario-specific codes. A second mask also removed a list of product and business cues. The candidate list remained visible. The same target and choices served both masks.
@@ -236,7 +247,7 @@ The original scores had standard deviation 0.023 across runs. Rescoring changed 
 \paragraph{What the panel leaves open.}
 Market outcomes contain shocks the agents could not infer from the briefing. Similar portfolios also leave little scope for a score to distinguish performance. The experiment cannot separate these explanations from a weakness of the rubric. The same-family rescore leaves independent evaluation of the archived debates open. The new cross-provider judgments cover shorter explanations under a different rubric.
 
-The 35 scenarios share issuers and periods. There is no prospective test after a verified training cutoff, and the second experiment contributes one retained generation per cell. A stronger test would collect new quarters prospectively, repeat each debate and allocate extra sampling to triggered cases before observing outcomes. It would report the effect in those cases separately from the frequency with which the intervention is needed.
+The 35 scenarios share issuers and periods. The compact study reused the same briefings, including the release-date problem. There is no prospective test after a verified training cutoff, and the second experiment contributes one retained generation per cell. A stronger test would collect new quarters prospectively, repeat each debate and allocate extra sampling to triggered cases before observing outcomes. It would report the effect in those cases separately from the frequency with which the intervention is needed.
 
 \section{Conclusion}
 In this panel, selecting the portfolio with the strongest argument according to CRIT gave no clear advantage over a uniform draw. Repeating the audit changed the leading set in more than half the scenarios. Separating the warning from the revision limit revealed how rarely the warning reached an agent. Both results point to a practical evaluation question. When a score or a warning is meant to change a decision, how often does it change the choice, and what happens on those occasions?
