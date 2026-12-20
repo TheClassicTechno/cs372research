@@ -51,7 +51,11 @@ Socratic prompting asks a model to examine the steps behind an answer \citep{cha
 \paragraph{Markets as a test of decisions.}
 TradingAgents assigns specialized roles to models in a financial decision process \citep{xiao2025tradingagentsmultiagentsllmfinancial}. We use specialization to obtain multiple recommendations about a common decision. The historical setting makes the outcome observable but creates a risk that the model recognizes past events. \citet{glasserman2023bias} distinguish knowledge of later returns from the influence of familiar company names. \citet{lopez2025memorization} find that models can recover masked entities from context. We test that risk on the evidence our agents receive.
 
-Recent work tests how agents act in real time \citep{aitrader} and how prior knowledge affects historical trading benchmarks \citep{ktdfin}. We check the dates of the evidence separately from whether an agent can recognize the issuer. Work on evidence-based challenges to consensus \citep{dissent} and variation in benchmark scores \citep{variance} motivates a second control. We repeat the same instruction to estimate how much a portfolio can change without any new advice.
+AI-Trader evaluates agents in live markets \citep{aitrader}. KTD-FIN masks identifiers and calendar information to reduce the risk of historical recall \citep{ktdfin}. We use both ideas in a small forward study. We freeze the choices before the market opens and compare the same price features with and without identifying details.
+
+\citet{campbell2005predicting} ask whether equity premium forecasts beat a simple historical average out of sample. Our benchmark reflects a different decision. Given six portfolios, how much does the judge add over choosing one at random? \citet{chen2026price} vary reasoning effort and find that repeated generations can change which portfolios agents choose. We hold the portfolios fixed and vary the explanations shown to the judges. Because judges can favor their own outputs even with a rubric \citep{pombal2026preference}, we also separate recommendations by which model produced them.
+
+Work on evidence-based challenges to consensus \citep{dissent} and variation in benchmark scores \citep{variance} motivates a second control. We repeat the same instruction to estimate how much a portfolio can change without any new advice.
 
 \section{Six decisions in the same market}
 A scenario fixes a quarter, the eligible securities and a briefing labeled with the preceding quarter. We found a release-date error in these inputs (Section~\ref{sec:dates}). Changing the portfolio while holding these inputs fixed gives a direct comparison under one realized sequence of prices.
@@ -259,7 +263,7 @@ The original scores had standard deviation 0.023 across runs. Rescoring changed 
 \paragraph{What the panel leaves open.}
 Market outcomes contain shocks the agents could not infer from the briefing. Similar portfolios also leave little scope for a score to distinguish performance. We have one Gemini rating per argument. Repeated ratings from both providers would help separate a persistent difference between judges from a lucky ranking.
 
-The 35 scenarios share issuers and periods. Repeating the compact debates gives us more generations in those same markets. The release-date problem persists across draws. We fixed six new portfolios before a short forward simulation, whose outcomes remain pending.
+The 35 scenarios share issuers and periods. Repeating the compact debates gives us more generations in those same markets. The release-date problem persists across draws. We froze a price-only pilot and a separate six-candidate ranking study before entry. With identities hidden, removing explanations left Claude's winners unchanged. Gemini's three top sets changed through ties, each retaining at least one winner. Both studies await closing prices (Appendix~\ref{app:reasons}).
 
 \section{Conclusion}
 A team using the same rubric could reach different conclusions about its usefulness by changing evaluators. The most informative comparison here held the portfolios fixed and measured what each judge would have chosen. For the warning experiment, an equally important comparison came from asking twice with the same words. Claude often moved money between assets even when the instruction stayed fixed.

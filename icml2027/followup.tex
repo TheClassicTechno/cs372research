@@ -53,3 +53,37 @@ Second limit less first limit & $.0005\ [-.014,.014]$ & $0\ [0,0]$\\
 We resampled scenario means 10,000 times with seed 20261219. The brackets give percentile intervals. Giving the 12 quarters equal weight and resampling quarters gave primary estimates of $-0.003$ $[-0.027,0.019]$ for Claude and $-0.003$ $[-0.015,0.007]$ for Gemini. Among 350 agent responses per branch, 306 Claude and 90 Gemini responses respected the first limit. For the second limit these counts were 312 and 90. For both instructions they were 321 and 100. We retained violations throughout.
 
 We measured the share of the portfolio that moved as half the sum of absolute weight differences, including cash, after averaging the two agents. In Claude's 22 triggered debates across nine quarters, the mean share moved was 4.02\% for both versus limit and 3.25\% for repeated limits. In 153 untriggered debates the corresponding values were 4.70\% and 4.69\%. Gemini's triggered debates spanned four quarters. The corresponding shares were 3.57\% and zero when triggered and both zero otherwise. Triggered comparisons describe a subset selected by the first revision. The small number of distinct scenarios limits what we can infer from the differences.
+
+\section{Does reading the explanation change which portfolio wins?}
+\label{app:reasons}
+A judge might give a lower score after reading an explanation yet still choose the same portfolio. We tested these two responses separately before entry. The financial comparison remains pending.
+
+\paragraph{Choices fixed before entry.}
+Using the same three baskets as the price-only pilot, we collected six new recommendations per basket and information condition. Claude Haiku 5.5 and Gemini 2.5 Flash-Lite each considered momentum, risk reduction and reversal in separate requests. Each proposed long-only integer percentages and a brief justification. Each basket had three versions. One showed only symbols and the cutoff date, a second added the three trailing price features, and a third kept the features but replaced symbols with letters and removed the date. The order stayed fixed. These 54 proposals came from short individual requests. The historical debate and the earlier two-role pilot used different protocols.
+
+Each judge first saw every allocation alone and, separately, with its explanation. The first prompt asked for a single quality rating. The second asked for the four dimensions of the historical rubric on a 0--100 scale. We discarded an initial weights-only scoring pass after format failures and specified a numeric response for both judges. This comparison changed both the evidence and the grading rule. We therefore collected a new set of ratings with a common question.
+
+\paragraph{Randomized presentation.}
+For each judge and proposal, we held the weights and market evidence fixed and asked how good the allocation was on a 0--100 scale. Four separate requests included the original explanation, no explanation, another candidate's explanation, or the same circular claim that the weights were appropriate. We randomized submission order with seed 20261220. Within each six-candidate group we permuted donors, forbidding self-pairs and minimizing matches on identical weights before breaking ties at random. Six swaps preserved the weights because all six recommendations in one identity-only basket were identical. All swaps changed the text. A borrowed explanation can contradict the displayed weights. The generic statement also changes length and style. Neither isolates prose quality.
+
+\begin{table}[!ht]
+\centering
+\caption{Mean allocation quality on a 0--100 scale. The weights stay fixed across columns. We change only the accompanying explanation.}
+\label{tab:reasons}
+\begin{tabular}{llrrrr}
+\toprule
+Information & Judge & Original & Absent & Borrowed & Generic\\
+\midrule
+Blinded & Claude & 29.9 & 32.5 & 17.1 & 26.1\\
+         & Gemini & 54.7 & 69.1 & 38.2 & 61.6\\
+Visible & Claude & 33.5 & 39.1 & 17.6 & 31.9\\
+        & Gemini & 59.4 & 71.1 & 50.3 & 65.6\\
+Identity only & Claude & 46.1 & 47.5 & 37.3 & 37.1\\
+              & Gemini & 38.1 & 51.1 & 37.8 & 45.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+Each mean in Table~\ref{tab:reasons} covers 18 recommendations across three baskets. The 432 ratings share candidates and market conditions. With identities hidden, both judges gave the original explanations higher average scores than borrowed explanations, yet both gave their highest average scores when we omitted the explanation. Claude chose the same single winner in each basket with and without the original explanation. Gemini's top sets went from sizes two, one and one with explanations to one, three and three without them. Every pair shared a winner. One call per version leaves room for ordinary generation variability.
+
+\paragraph{What the prices will test.}
+We froze the recommendations and ratings before the December 21, 2026 open. We will evaluate simple price returns through the January 6, 2027 close using the pilot's execution rules. For the initial four-dimension ratings, the primary contrast compares Gemini's blinded top choices with a uniform draw from the six candidates. For the explanation experiment, the first contrast compares Gemini's original and absent conditions on the same blinded candidates. We split ties evenly and average paired return differences across baskets. We also compare the two judges, subsets from their own and the other model family, equal asset weights and selection by weighted trailing 20-session return. These subsets can differ in portfolio quality. A difference between them alone cannot establish self-preference. A single shared market window cannot establish general forecasting skill.
