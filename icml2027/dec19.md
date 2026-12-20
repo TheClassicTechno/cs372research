@@ -48,3 +48,19 @@ The [recognition test](recognition_numeric.json) reuses seed 17 and one target p
 | Total | 3.7222964 | 5.5108464 |
 
 These are estimates from reported tokens, before taxes or discounts. They exclude earlier work. We used per-million input and output rates of $0.10 and $0.40 for [Gemini](https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash-lite) and $0.10 and $0.50 for [Haiku](https://www.anthropic.com/claude/haiku). We made no paid OpenAI calls. Raw responses, prompt caches and credentials stay outside the repository.
+
+## How to extend the pilot
+
+The evaluator checks the exact bytes frozen in 9499837, both providers, finite weights and the full [NYSE calendar](https://www.nyse.com/trade/hours-calendars) for the requested interval. Run the evaluation command above after the January 6, 2027 close and allow time for the vendor to finalize quotes. Preserve the downloaded inputs with their retrieval time and hash for audit. Check for splits or trading interruptions before interpreting returns. Report each basket's provider return and equal-weight return, plus their difference in percentage points. Withhold results if the calendar or quotes fail validation. Never change the original file to accommodate a new window.
+
+For further paper simulations, a proposed sequence of non-overlapping windows is below. Only the first has frozen weights. The existing evaluator is deliberately specific to that first window.
+
+| Evidence through close | Simulated entry close | Exit close |
+|---|---|---|
+| Dec 18, 2026 | Dec 21, 2026 | Jan 6, 2027 |
+| Jan 6, 2027 | Jan 7, 2027 | Jan 22, 2027 |
+| Jan 22, 2027 | Jan 25, 2027 | Feb 8, 2027 |
+
+Before the next entry, fix the full schedule and basket rules, use only available trailing observations, then publish a separate dated allocation file with model settings, input hashes and the scoring rule. Preserve failures and avoid stopping after a favorable window. Average basket differences within a window. Adjacent windows may share market conditions. Treat three windows as descriptive. To test the paper's judge-selection claim directly, also freeze six competing decisions per case and both judges' rankings before entry. The price-only pilot does not exercise that choice.
+
+For a separate [KTD-FIN](https://arxiv.org/pdf/2605.28359v2) adaptation, hold the universe, trading rules, costs, decision time and asset order fixed. Compare identities and dates alone, identities and dates with price features, and the same price features with anonymous asset codes and relative dates. Use the same price normalization in the latter two conditions. Apply aliases to prompts, tool results and history. Remove absolute prices, calendars and identifying free text from blinded inputs. Audit the serialized inputs and include a closed-list identification probe. Compare paired returns and turnover by window. Label this a local adaptation until the authors' data and evaluation protocol can be verified.

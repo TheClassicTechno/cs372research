@@ -51,3 +51,34 @@ class Checks(unittest.TestCase):
         f.iloc[1,0]=np.nan
         with self.assertRaises(ValueError):
             forward(f,c)
+
+    def test_wrong_session_and_incomplete_portfolios(self):
+        from copy import deepcopy
+        p=Path(__file__).resolve().parents[1]/"icml2027/forward.json"
+        c=json.loads(p.read_text())
+        dates=pd.bdate_range("2026-12-21","2027-01-06").difference(pd.to_datetime(["2026-12-25","2027-01-01"]))
+        f=pd.DataFrame(100.,index=dates,columns=ASSETS)
+        with self.assertRaises(ValueError):
+            forward(f.rename(index={dates[3]:pd.Timestamp("2026-12-25")}),c)
+        bad=deepcopy(c)
+        bad["allocations"][0].pop("claude-haiku-5-5")
+        with self.assertRaises(ValueError):
+            forward(f,bad)
+        bad=deepcopy(c)
+        bad["allocations"][0]["claude-haiku-5-5"]["SPY"]=np.nan
+        with self.assertRaises(ValueError):
+            forward(f,bad)
+
+    def test_committed_bytes_and_exit_time(self):
+        from price_panels import load_frozen, require_closed
+        from tempfile import TemporaryDirectory
+        p=Path(__file__).resolve().parents[1]/"icml2027/forward.json"
+        self.assertEqual(load_frozen(p),json.loads(p.read_text()))
+        with TemporaryDirectory() as tmp:
+            changed=Path(tmp)/"changed.json"
+            changed.write_bytes(p.read_bytes()+b" ")
+            with self.assertRaises(ValueError):
+                load_frozen(changed)
+        with self.assertRaises(ValueError):
+            require_closed(pd.Timestamp("2027-01-06T20:59:00Z"))
+        require_closed(pd.Timestamp("2027-01-06T21:30:00Z"))
