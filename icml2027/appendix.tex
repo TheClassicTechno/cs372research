@@ -129,18 +129,19 @@ We parsed the briefing into issuer blocks and checked their names against the el
 
 \begin{table}[ht]
 \centering\small
-\caption{Correct issuer choices for the same 35 targets. The guessing column sums $1/k_s$ for $k_s$ available candidates in scenario $s$. The two masks reuse the evidence and cannot be treated as 70 independent trials.}
+\caption{Correct issuer choices for the same 35 targets. The guessing column sums $1/k_s$ for $k_s$ available candidates in scenario $s$. All masks use the same targets.}
 \begin{tabular}{lrrr}
 \toprule
 Mask & Claude & Gemini & Expected under uniform guessing\\
 \midrule
 Symbols and aliases & 35 & 32 & 5.49\\
 Also listed product cues & 35 & 32 & 5.49\\
+Eight rounded percentages only & 14 & 7 & 5.49\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-An initial development pass truncated answers at 120 tokens. We discarded that pass in full and allowed up to 1{,}400 tokens for all four final conditions. Each prompt asked for one candidate even under uncertainty. A closed list supports elimination. A more direct test of historical leakage would compare forecasts on prospective data unavailable at training time.
+An initial development pass truncated answers at 120 tokens. We discarded that pass in full and allowed up to 1{,}400 tokens for the initial two masks on both providers. Each prompt asked for one candidate even under uncertainty. A closed list supports elimination. A more direct test of historical leakage would compare forecasts on prospective data unavailable at training time.
 
 \subsection{Reproduction boundaries}
-We joined original and second evaluations by scenario, configuration and intervention status, checked run identifiers and outcomes, and used the stored group scores at their saved precision. We used seed 20261030 for the original correlation bootstrap, 20261219 for selection and paired policy intervals, and 20261218 for the compact experiment. The original archive and the compact generation records are separate inputs. Reading the stored outcomes requires no new model calls. Exact regeneration of hosted-model text is uncertain even with the prompts and model names.
+We joined original and second evaluations by scenario, configuration and intervention status, checked run identifiers and outcomes, and used the stored group scores at their saved precision. We used seed 20261030 for the original correlation bootstrap, 20261219 for selection and paired policy intervals, and 20261218 for the initial compact experiment. The original archive and the compact generation records are separate inputs. Reading the stored outcomes requires no new model calls. Exact regeneration of hosted-model text is uncertain even with the prompts and model names.

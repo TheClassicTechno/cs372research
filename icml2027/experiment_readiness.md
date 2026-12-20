@@ -1,3 +1,5 @@
+> See the [December 19 results](dec19.md) for current status. The notes below reflect the earlier study.
+
 # What the saved runs can support
 
 ## Prompting comparison

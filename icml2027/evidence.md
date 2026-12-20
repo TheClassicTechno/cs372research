@@ -1,3 +1,5 @@
+> See the [December 19 results](dec19.md) for current status. The notes below reflect the earlier study.
+
 # CS372 manuscript evidence and review status
 
 December 19, 2026. This is an internal guide to the anonymous ICML draft. The PDF is the manuscript. Do not upload the repository as an anonymous supplement.

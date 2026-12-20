@@ -1,3 +1,5 @@
+> See the [December 19 results](dec19.md) for current status. The notes below reflect the earlier study.
+
 # CS372 • Decide whether to spend after recovering the prompt versions
 
 The evidence package in cs372research/CS372_210_debate_runs/logging/runs covers 210 decisions. Three local replay tests passed. Those tests cover the saved analysis. They cannot recover the missing logs behind the historical 0.72 to 0.84 comparison. The new paper excludes that comparison from inference. The workshop source at neuripsworkshoppaper.tex line 1216 already describes a GPT-5 rescore. A new judge should add an independent provider.

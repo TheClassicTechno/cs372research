@@ -1,3 +1,5 @@
+> See the [December 19 results](dec19.md) for current status. The notes below reflect the earlier study.
+
 # CS372 follow-up decisions, December 19
 
 This is a research plan with local checks. It is not a preregistration. No new provider requests or financial trades were made. The historical panel, compact follow-up and any future panel must stay distinguishable.

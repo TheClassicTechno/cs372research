@@ -1,0 +1,55 @@
+\section{What changes with a different evaluator?}
+\label{app:cross}
+To check whether the choice depends on the evaluator, we sent Gemini 2.5 Flash-Lite the archived system and user messages for each argument, stripping surrounding whitespace. We requested JSON at temperature zero with a 2,048-token output limit. Each of 140 two-role and 70 three-role debates contributed one rating per role. We joined the replies by a digest of the run path, role and message pair. All 490 matched. The models received the same task, although their sampling settings and output interfaces differed.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Dimension & GPT-5 mean & Gemini mean & Mean absolute gap & Pearson $r$\\
+\midrule
+Logical validity & .840 & .820 & .059 & $-.008$\\
+Evidential support & .854 & .907 & .056 & .074\\
+Consideration of alternatives & .834 & .798 & .079 & .130\\
+Causal alignment & .820 & .844 & .064 & .248\\
+Mean of four & .837 & .842 & .034 & .061\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row compares ratings for the same arguments. The 490 pairs share scenarios. These correlations describe how the scores move together and can be low when scores cluster tightly. Neither model supplies a reference label.
+
+For each judge, we averaged dimensions within role and roles within debate. We reconstructed both rankings from the individual ratings because rounding in the archived group scores splits one tie. An independent decimal calculation reproduced the top sets and both mean gains. The reconstructed GPT-5 gain is $-0.056$ versus $-0.065$ with stored group scores. GPT-5 had ties in three scenarios and Gemini in seven. Giving equal mass to each tied winner, the two rules shared 15.2\% of selection mass on average (sum of the smaller weight on each of the six choices). We compare top sets of runs, so different winners can hold similar assets.
+
+Gemini's within-scenario correlation with Sharpe was $0.083$ (quarter bootstrap $[-0.025,0.229]$). A weak linear relationship across six alternatives can coexist with a gain at the top. Averaging Gemini's selection gain equally across quarters gave $+0.123$ $[0.056,0.196]$. Omitting 2023Q1 gave $+0.091$ $[0.027,0.158]$ with equal scenario weights. Gemini's selected return exceeded the scenario mean by 0.32 percentage points $[-0.15,0.75]$ and the reconstructed GPT-5 choice by 0.89 points $[0.29,1.52]$. We used 10,000 percentile bootstrap draws at the indicated unit. These exploratory comparisons use one Gemini evaluation per argument. They cannot distinguish stable differences between providers from variation across calls.
+
+\section{Checking the information available at each cutoff}
+For each briefing date we retrieved the corresponding \href{https://alfred.stlouisfed.org/}{ALFRED} vintage. We compared the most recent unemployment rate (UNRATE) and industrial production index (INDPRO) and computed year-over-year growth from the latest available month and the same month one year earlier for headline and core CPI (CPIAUCSL and CPILFESL). We compared values to two decimal places. Unemployment matched once, in June 2022. The other series differed at all twelve cutoffs. Revisions, index rebasing and publication lags can each change the comparison. We cannot infer how much a discrepancy changed an allocation.
+
+We collapsed 2,170 filing mentions to 225 issuer, form and filing-date combinations. Each matched one record in the \href{https://www.sec.gov/search-filings/edgar-application-programming-interfaces}{SEC submissions data}, using the historical Exxon Mobil issuer for XOM. We checked the Eastern calendar date of acceptance against the earliest briefing that cited that filing. This check assumes end-of-day availability and leaves both the accuracy of summaries and possible later knowledge in their wording untested.
+
+The stricter recognition prompt retained only rounded percentage returns over 20, 60, 120 and 252 sessions, volatility over 20 and 60 sessions, 60-session drawdown and one-year maximum drawdown. The candidate list and target stayed fixed. Removing text also removes useful evidence, so the change in recognition cannot identify which clue mattered.
+
+\paragraph{A forward feasibility study.}
+On December 19, Pacific time, we fixed six simulated portfolios for three new asset groups using closing prices through December 18. Each model saw assets labeled by letter with 20- and 60-session price returns and annualized 20-session volatility. A momentum role and a risk role each proposed integer percentages, read the other proposal and revised once. We averaged their final weights. The comparison uses unadjusted closing prices from December 21 to January 6 against equal weights, without fees or dividends. We will withhold results if quotes are missing. These groups share a time window. This pilot tests the timing of a decision and cannot validate the quarterly selection rule.
+
+\section{Separating a warning from ordinary variation}
+\label{app:draws}
+We kept the enriched compact profile fixed. Each draw began with two proposals and two revisions. Each of five branches then received one response per role. The second limit-only branch used its own request identifier. We checked that the two initial limit prompts matched for all 700 role pairs across both providers. We also checked that the ledger contained a separate completed request for each of the 4,900 planned calls. Gemini used temperature zero and Claude the provider default. We cannot attribute differences between them to model architecture alone.
+
+Claude required 282 extra calls for format recovery. Four debates remained incomplete after allowing four attempts per response. We retained valid responses and raised the ceiling to eight for recovery. The runner reminded agents about output constraints after invalid responses. Thus two requests that began identically could have different recovery histories. Gemini required no format retries. All 350 debates were complete before analysis. Claude produced five distinct sequences of allocation dictionaries in each scenario, counting the proposals, revisions and five pairs of branch responses together.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Paired difference in annualized Sharpe & Claude & Gemini\\
+\midrule
+Both less limit & $-.010\ [-.036,.012]$ & $-.005\ [-.021,.005]$\\
+Warning policy less neutral & $.008\ [-.024,.040]$ & $-.001\ [-.006,.005]$\\
+Limit less neutral & $.024\ [-.016,.062]$ & $-.042\ [-.120,.016]$\\
+Interaction & $-.018\ [-.048,.010]$ & $-.004\ [-.025,.011]$\\
+Second limit less first limit & $.0005\ [-.014,.014]$ & $0\ [0,0]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We resampled scenario means 10,000 times with seed 20261219. The brackets give percentile intervals. Giving the 12 quarters equal weight and resampling quarters gave primary estimates of $-0.003$ $[-0.027,0.019]$ for Claude and $-0.003$ $[-0.015,0.007]$ for Gemini. Among 350 agent responses per branch, 306 Claude and 90 Gemini responses respected the first limit. For the second limit these counts were 312 and 90. For both instructions they were 321 and 100. We retained violations throughout.
+
+We measured the share of the portfolio that moved as half the sum of absolute weight differences, including cash, after averaging the two agents. In Claude's 22 triggered debates across nine quarters, the mean share moved was 4.02\% for both versus limit and 3.25\% for repeated limits. In 153 untriggered debates the corresponding values were 4.70\% and 4.69\%. Gemini's triggered debates spanned four quarters. The corresponding shares were 3.57\% and zero when triggered and both zero otherwise. Triggered comparisons describe a subset selected by the first revision. The small number of distinct scenarios limits what we can infer from the differences.
