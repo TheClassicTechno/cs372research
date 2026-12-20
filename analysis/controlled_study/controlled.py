@@ -48,7 +48,11 @@ def meanpair(pair):
     return {k: (a.get(k, 0) + b.get(k, 0)) / 2 for k in a.keys() | b.keys()}
 
 
-def run(case):
+def run(case, *, replicate=None, out_dir=None):
+    # Keep the original execution path for legacy replay. For new draws, the
+    # replicate ID separates cached requests without changing prompt text.
+    if replicate is not None and (type(replicate) is not int or replicate < 1 or out_dir is None):
+        raise ValueError("Positive replicate ID and separate output directory required")
     i, s, text, m = case
     stocks = blocks(text)
     assets = sorted(stocks) + ["_CASH_"]
@@ -64,6 +68,14 @@ def run(case):
     )
     tag = "debate-" + s
     out = {"scenario": s, "model": m}
+    path = Path("debaterecord-" + m + "-" + s + ".json")
+    if replicate is not None:
+        tag += "-rep" + str(replicate)
+        out["replicate"] = replicate
+        path = Path(out_dir) / ("rep" + str(replicate)) / path
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if path.exists():
+            raise FileExistsError(path)
 
     def response(role, tier, stage, suffix, context):
         base = system(role, tier, stage) + "\n" + data + "\n" + context + fmt
@@ -145,7 +157,8 @@ def run(case):
                     result[arm + "_error"] = type(ex).__name__
         except Exception as ex:
             result["error"] = type(ex).__name__
-    Path("debaterecord-" + m + "-" + s + ".json").write_text(json.dumps(out))
+    with path.open("x" if replicate is not None else "w") as stream:
+        json.dump(out, stream)
 
 
 if __name__ == "__main__":
