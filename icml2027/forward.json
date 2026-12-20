@@ -1,0 +1,112 @@
+{
+  "cutoff": "2026-12-18",
+  "source": "Yahoo Finance via yfinance, unadjusted close",
+  "input_sha256": "27cb5712dec37fc6612a628138660b78456b3cfd5e51402889ba2ef5bfddf1fd",
+  "features": [
+    {
+      "SPY": [
+        1.61,
+        -5.19,
+        29.94
+      ],
+      "TLT": [
+        -0.01,
+        1.16,
+        13.25
+      ],
+      "GLD": [
+        -0.36,
+        -14.73,
+        31.55
+      ]
+    },
+    {
+      "AAPL": [
+        -3.28,
+        0.55,
+        23.04
+      ],
+      "AMD": [
+        4.83,
+        -18.5,
+        106.2
+      ],
+      "MSFT": [
+        -9.26,
+        -9.19,
+        39.08
+      ],
+      "NVDA": [
+        -3.26,
+        -37.12,
+        144.14
+      ]
+    },
+    {
+      "KO": [
+        -2.82,
+        5.99,
+        15.48
+      ],
+      "PEP": [
+        0.27,
+        8.76,
+        21.28
+      ],
+      "JNJ": [
+        -4.88,
+        -6.12,
+        21.18
+      ],
+      "XLP": [
+        -0.8,
+        9.11,
+        14.84
+      ]
+    }
+  ],
+  "allocations": [
+    {
+      "claude-haiku-5-5": {
+        "GLD": 0.075,
+        "SPY": 0.3,
+        "TLT": 0.625
+      },
+      "gemini-2.5-flash-lite": {
+        "GLD": 0.1,
+        "SPY": 0.45,
+        "TLT": 0.45
+      }
+    },
+    {
+      "claude-haiku-5-5": {
+        "AMD": 0.28,
+        "NVDA": 0.065,
+        "MSFT": 0.21,
+        "AAPL": 0.445
+      },
+      "gemini-2.5-flash-lite": {
+        "AMD": 0.075,
+        "NVDA": 0.025,
+        "MSFT": 0.325,
+        "AAPL": 0.575
+      }
+    },
+    {
+      "claude-haiku-5-5": {
+        "KO": 0.27,
+        "XLP": 0.38,
+        "PEP": 0.3,
+        "JNJ": 0.05
+      },
+      "gemini-2.5-flash-lite": {
+        "KO": 0.125,
+        "XLP": 0.325,
+        "PEP": 0.375,
+        "JNJ": 0.175
+      }
+    }
+  ],
+  "frozen": "2026-12-20T01:56:04.055733+00:00",
+  "rule": "Buy and hold Dec 21 close to Jan 6 close. Unadjusted price returns vs equal weights per group. No dividends or fees. Withhold for missing observations."
+}

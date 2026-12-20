@@ -3,6 +3,9 @@ from pathlib import Path
 
 os.umask(0o077)
 import litellm
+import threading
+
+_lock = threading.Lock()
 
 litellm.suppress_debug_info = True
 litellm.disable_cache()
@@ -34,7 +37,7 @@ def paid(model, messages, **kw):
     uid = time.time_ns()
 
     def record(cost, **info):
-        with path.open("a+") as f:
+        with _lock, path.open("a+") as f:
             fcntl.flock(f, fcntl.LOCK_EX)
             f.seek(0)
             settled = {
@@ -54,11 +57,19 @@ def paid(model, messages, **kw):
     kw.update(api_key=key, max_tokens=cap, num_retries=0, timeout=95, caching=False)
     if model == G:
         kw.update(temperature=0)
-    res = litellm.completion(
-        model=("anthropic/" if model == A else "gemini/") + model,
-        messages=messages,
-        **kw,
-    )
+    for pause in (8, 20, 45, 65, None):
+        try:
+            res = litellm.completion(
+                model=("anthropic/" if model == A else "gemini/") + model,
+                messages=messages, **kw)
+            break
+        except litellm.RateLimitError:
+            if pause is None:
+                record(0, status="rate_limited")
+                raise
+            time.sleep(pause)
+    if res.model not in (model, "anthropic/" + model, "gemini/" + model):
+        raise SystemExit("Unexpected served model")
     u = res.usage
     cost = (u.prompt_tokens * pi + u.completion_tokens * po) / 1e6
     record(
@@ -73,7 +84,7 @@ def paid(model, messages, **kw):
     return res
 
 
-def ask(model, prompt, tag, cap=450):
+def ask(model, prompt, tag, cap=450, *, fenced=False):
     file = ROOT / (
         hashlib.sha256(json.dumps([model, prompt, tag, cap]).encode()).hexdigest()
         + ".json"
@@ -86,4 +97,6 @@ def ask(model, prompt, tag, cap=450):
             json.dumps([tag, model, prompt, res.choices[0].message.content])
         )
     s = json.loads(file.read_text())[-1]
+    if fenced and s and "```json" in s:
+        s = s.rsplit("```json", 1)[1].split("```")[0]
     return json.loads(s[s.index("{") : s.rindex("}") + 1])
