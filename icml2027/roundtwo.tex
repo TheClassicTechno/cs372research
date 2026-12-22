@@ -6,3 +6,40 @@ We matched 225 issuer, form and filing-date combinations to SEC acceptance times
 
 % Source: round2/timing.py, fast/w1_seal.json and analysis/fast_data.py
 The first accelerated panel matched its recorded SHA-256 digest. Its recorded freeze on December 19, 2026 fell between the December 18 feature cutoff and December 21 entry. A local digest checks integrity but cannot independently attest to creation time. Among six planned windows, no two short return intervals overlap. Five pairs of longer intervals overlap. Even the short intervals share assets. We report no future returns from this check.
+
+\section{Does the choice of candidates matter?}
+\label{app:choice-set}
+Coordination and resource use affect comparisons of financial agents \citep{nguyen2026coordination}. We asked whether the apparent value of a judge depends on which portfolios enter the ranking. We held the stored scores and outcomes fixed. First we removed both A10 configurations, including the one where a low score could prompt a revision. Separately, we retained only the three baselines with retry instructions disabled. This changes the available choices and cannot isolate the effect of feedback.
+
+% Source: review_dec21/selection_checks.py and review_dec21/results.json
+We compared both judges with a simple rule that selects the configuration with the highest mean Sharpe over all scenarios from earlier quarters. We split ties evenly and chose uniformly in the first quarter. The rule needs no judge scores for ranking. It still uses portfolios that the agents generated. We also scored every fixed configuration. On the full set their gains over uniform choice ranged from $-0.122$ to $+0.114$. Selecting the best fixed configuration after observing the outcomes would use future information.
+
+% Source: review_dec21/results.json, annual_interval, mean_gain
+\begin{table*}[t]
+\centering\small
+\caption{Exploratory choice among archived portfolios. The first three columns of estimates are mean Sharpe gains over uniform selection within each row. Brackets give the central 95\% of paired annual bootstrap differences.}
+\label{tab:choice-set}
+\begin{tabular}{lrrrrr}
+\toprule
+Candidates & GPT-5 & Gemini & Prior quarters & Gemini minus GPT-5 & Gemini minus prior\\
+\midrule
+All six & $-0.056$ & $0.115$ & $0.075$ & $0.171\ [-0.024,0.251]$ & $0.041\ [-0.042,0.106]$\\
+Without A10 & $-0.041$ & $0.068$ & $0.034$ & $0.108\ [-0.013,0.150]$ & $0.034\ [-0.224,0.238]$\\
+Baselines only & $-0.061$ & $0.042$ & $0.121$ & $0.103\ [0.003,0.149]$ & $-0.079\ [-0.115,-0.036]$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% Source: review_dec21/results.json and selection_checks.py, annual()
+Gemini had a higher mean gain than GPT-5 across all three sets. The comparison with past performance changed sign when we restricted the choice to baselines (Table~\ref{tab:choice-set}). We enumerated all $5^5=3{,}125$ ordered samples of five observed calendar years with replacement, weighting each scenario equally within the sampled panel. The intervals hold historical choices fixed, including those of the prior-quarter rule. They describe sensitivity to the mix of observed years. They omit uncertainty from learning the rule on a different history. These post hoc contrasts are unadjusted and share both scenarios and candidates.
+
+% Source: api_review/{finance,finance_first,rotate}.json
+\section{Repeated choices under fixed and rotated orders}
+\label{app:order}
+We took the ten baskets and trailing features from the sealed December 18 panel. We hid dates, symbols and outcomes. Each evaluator saw anonymous assets with their 20- and 60-session returns and 20-session annualized volatility. We asked which allocation would yield the highest two-session return. We supplied equal weights, inverse-volatility weights and two tilts. The tilts doubled the relative weight of the best or worst 20-session performer before normalization. Neither evaluator constructed the options. We ran this retrospective check after market entry and excluded it from prospective performance estimates.
+
+We shuffled the assets and allocations once per basket, then cyclically rotated the four allocations through positions A to D while holding the asset order fixed. We mapped each letter back to the underlying allocation. Claude Haiku 5.5 and Gemini 2.5 Flash-Lite agreed on 11 of 38 initially parseable comparisons and 12 of 40 after a format reminder for two Claude replies. Each evaluator chose a single allocation across all four orders on just one basket.
+
+We then collected three fresh responses per evaluator, basket and order (240 calls), using Claude's default sampling with thinking disabled and Gemini at temperature zero. For each pair of rounds within a basket, we compared the four choices in matching positions across rounds and the twelve pairs from different rotations. Agreement refers to matching allocations, regardless of letter. We omitted pairs containing an invalid response, computed each rate within basket, then averaged baskets equally. We did not retry the seven invalid Claude replies. All Gemini replies parsed. On the five baskets with complete Claude responses, agreement was 90.0\% at fixed order and 62.2\% across orders. For both evaluators, fixed-order agreement was higher on nine baskets and tied on one across the full sample.
+
+The rotations change both slot and letter. Repeated comparisons share responses and the baskets share one market window. We recommend balancing positions and reporting repeatability at fixed order before interpreting differences between evaluators.

@@ -4,7 +4,7 @@ import sys, json, hashlib, datetime as dt, itertools
 from pathlib import Path
 from collections import defaultdict
 
-sys.path.insert(0, str(Path("../analysis").resolve()))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
 from fast_data import close, WINDOWS, NY
 
 
@@ -18,12 +18,20 @@ def aware(s):
 def check(raw, seal):
     if hashlib.sha256(raw).hexdigest() != seal["panel"]:
         raise ValueError("digest mismatch")
-    w = json.loads(raw)["window"]
+    payload = json.loads(raw)
+    w = payload["window"]
     if tuple(w) != WINDOWS[0]:
         raise ValueError("wrong window")
     a, b, c, d = map(close, w)
-    if not a <= aware(seal["frozen"]) < b < c < d:
+    opening = b.replace(hour=9, minute=30)
+    sealed = aware(seal["frozen"])
+    if not a <= sealed < opening < b < c < d:
         raise ValueError("late freeze")
+    # A sealed forecast must already contain both initial ratings and the follow-up.
+    initial = aware(payload["frozen"])
+    experiment = aware(payload["experiment"]["frozen"])
+    if not a <= initial <= experiment <= sealed:
+        raise ValueError("Inconsistent forecast timestamps")
     return {
         str(h): sum(
             close(v[1]) < close(u[h]) for u, v in itertools.combinations(WINDOWS, 2)
@@ -33,7 +41,7 @@ def check(raw, seal):
 
 
 def run(cache):
-    paper = Path("../icml2027")
+    paper = Path(__file__).resolve().parents[1] / "icml2027"
     lookup = {
         x["ticker"]: int(x["cik_str"])
         for x in json.loads((cache / "company_tickers.json").read_text()).values()

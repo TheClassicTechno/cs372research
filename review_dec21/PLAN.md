@@ -1,0 +1,6 @@
+# CS372 revision plan
+
+1. Reconcile the two GPT estimates against original and matched precision, verify input membership and archive hashes. Keep the historical archive and prospective forecasts untouched.
+2. [Nguyen and Pham](https://arxiv.org/abs/2603.27539) motivate examining coordination and cost. [Glasserman and Lin](https://arxiv.org/abs/2309.17322) motivate temporal checks. Our diagnostic holds scenario and scoring precision fixed while changing access to portfolios revised after feedback. Compare all six, exclude both A10 variants, then restrict to disabled-intervention baselines. Report all fixed configuration alternatives. This is retrospective.
+3. Enumerate every ordered five-year cluster bootstrap draw. Add a mechanical configuration selector that uses only the previous completed quarters and no judge scores. Keep claims limited to stored opportunities. Test ties, shuffling, causality of the selector, missing cases, date guards, horizon overlap and frozen values.
+4. Update ICML text, check references and recompile. Release a CPU-only reproduction command with dependencies and numerical checks. Specify hypothesis families and illustrative power assumptions. Keep the existing prospective registration and require verifiable new data before any claim about future returns.
