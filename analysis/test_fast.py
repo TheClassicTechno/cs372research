@@ -107,3 +107,13 @@ class Fast(TestCase):
             self.assertAlmostEqual(r["gain"],(sum(chosen)/len(chosen)-sum(x["weights"]["SPY"] for x in a)/6)/1000)
         hist=historical(json.loads((base/"history_pairs.json").read_text()))
         self.assertEqual(hist,json.loads((base/"historical.json").read_text()))
+
+
+class TestOutcomeTiming(TestCase):
+    def test_no_premature_collection(self):
+        from fast_data import close
+        for window in WINDOWS:
+            for horizon,day in zip((2,5),window[2:]):
+                release=close(day)+dt.timedelta(minutes=45)
+                self.assertNotIn((window,horizon),list(due(release-dt.timedelta(seconds=1))))
+                self.assertIn((window,horizon),list(due(release)))

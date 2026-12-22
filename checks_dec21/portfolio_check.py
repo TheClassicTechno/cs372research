@@ -13,6 +13,21 @@ def compare(rows):
     }
     if len(lookup) != len(rows) or len(rows) != 640:
         raise ValueError("Expected 640 unique observations")
+    layouts = {}
+    for r in rows:
+        if r["pick"] is not None and (
+            type(r["pick"]) != int or r["pick"] not in range(4)
+        ):
+            raise ValueError("Invalid rule")
+        for key, index, domain in [
+            ("order", "pos", list(range(4))),
+            ("labels", "letter", list("ABCD")),
+        ]:
+            if (
+                sorted(r[key]) != domain
+                or layouts.setdefault((key, r["basket"], r[index]), r[key]) != r[key]
+            ):
+                raise ValueError("Confounded rotation")
     results = {}
     for judge in "ag":
         baskets = []
@@ -46,6 +61,8 @@ def compare(rows):
                     if a is not None and b is not None:
                         valid[group] += 1
                         hits[group] += int(a == b)
+            if any(not valid[g] for g in denom):
+                raise ValueError("Basket has no valid pairs")
             modal = []
             for vals in per_round:
                 freq = Counter(x for x in vals if x is not None)
@@ -63,7 +80,16 @@ def compare(rows):
                     vals.append((h[g] + n[g] - v[g]) / n[g])
             return round(100 * mean(vals), 2)
 
+        def deletion(g):
+            gaps = [
+                100 * (h["repeat"] / v["repeat"] - h[g] / v[g])
+                for h, v, _, _ in baskets
+            ]
+            out = [mean(gaps[:i] + gaps[i + 1 :]) for i in range(len(gaps))]
+            return [round(min(out), 2), round(max(out), 2)]
+
         results[judge] = dict(
+            leave_one_out_gap={g: deletion(g) for g in ["position", "letter"]},
             missing=sum(r["pick"] is None for r in rows if r["judge"] == judge),
             modal_same=sum(m[0] == m[1] for _, _, _, m in baskets),
             modal_tie=sum(len(t) > 1 for *_, m in baskets for t in m),

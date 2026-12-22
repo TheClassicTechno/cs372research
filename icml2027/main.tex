@@ -21,7 +21,7 @@ Scoring and Revising Multi-Agent Debates}
 ]
 \printAffiliationsAndNotice{}
 \begin{abstract}
-Would two evaluators reading the same debate choose the same portfolio? We held 210 portfolios fixed and asked GPT-5 and Gemini 2.5 Flash-Lite to score the reasoning behind them. The judges chose the same top set in only 4 of 35 scenarios. Gemini's choices beat the scenario mean Sharpe ratio in 26 cases and GPT-5's in 14. We also tested whether warning agents about premature agreement changes their decisions. Five repetitions per scenario and provider let us compare the warning with the variation between two identical requests. The warning gave no clear improvement in Sharpe for either provider. We found discrepancies between archived economic data and public vintages at every cutoff. These results describe decisions within a historical simulation.
+Would two evaluators reading the same debate choose the same portfolio? We held 210 portfolios fixed and asked GPT-5 and Gemini 2.5 Flash-Lite to score the reasoning behind them. The judges selected the same set of top-ranked portfolios in 4 of 35 scenarios. Gemini's choices beat the scenario mean Sharpe ratio in 26 cases and GPT-5's in 14. We also tested whether warning agents about premature agreement changes their decisions. Five repetitions per scenario and provider let us compare the warning with the variation between two identical requests. The warning gave no clear improvement in Sharpe for either provider. We found discrepancies between archived economic data and public vintages at every cutoff. These results describe decisions within a historical simulation.
 \end{abstract}
 
 \section{Introduction}
@@ -276,7 +276,7 @@ Market outcomes contain shocks the agents could not infer from the briefing. Sim
 The 35 scenarios share issuers and periods. Repeating the compact debates gives us more generations in those same markets. The release-date problem persists across draws. We froze a price-only pilot and a separate six-candidate ranking study before entry. With identities hidden, removing explanations left Claude's winners unchanged. Gemini's three top sets changed through ties, each retaining at least one winner. The first of six planned shorter windows adds repeated ratings across ten baskets. Claude retained the same top set in five blinded baskets and Gemini in all ten. Financial outcomes remain pending (Appendices~\ref{app:reasons} and~\ref{app:fast}).
 
 \section{Conclusion}
-A team using the same rubric could reach different conclusions about its usefulness by changing evaluators. The most informative comparison here held the portfolios fixed and measured what each judge would have chosen. For the warning experiment, an equally important comparison came from asking twice with the same words. Claude often moved money between assets even when the instruction stayed fixed.
+The judges often chose different portfolios from the same candidates. Even the same judge could change its choice when we relabeled the options. A similar issue arose in the debate experiment. Claude moved money between assets on repeated requests, so we compared the effect of the warning with that ordinary variation.
 
 \section*{Impact Statement}
 An automated rating can make an uncertain recommendation look well supported. Selecting investments by such ratings could expose users to losses. These historical simulations cannot establish live trading performance. We also found that removing names from financial evidence can leave companies recognizable, which matters when sharing masked data.

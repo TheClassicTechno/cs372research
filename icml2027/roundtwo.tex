@@ -5,7 +5,7 @@ Historical evaluations can leak information through either the inputs or the mod
 We matched 225 issuer, form and filing-date combinations to SEC acceptance timestamps. For each combination we compared the latest matching acceptance with 4 p.m. Eastern on its earliest memo cutoff date. The shortest gap was 47.55 hours. Requiring a full day of lead time excluded no references. Seven days excluded one and 30 days excluded 20. This fixed clock convention does not reconstruct the actual market close on every date. Acceptance alone cannot establish when each input reached the agent or what the model already knew.
 
 % Source: round2/timing.py, fast/w1_seal.json and analysis/fast_data.py
-The first accelerated panel matched its recorded SHA-256 digest. Its recorded freeze on December 19, 2026 fell between the December 18 feature cutoff and December 21 entry. A local digest checks integrity but cannot independently attest to creation time. Among six planned windows, no two short return intervals overlap. Five pairs of longer intervals overlap. Even the short intervals share assets. We report no future returns from this check.
+The first accelerated panel matched its recorded SHA-256 digest. Its recorded freeze on December 19, 2026 fell between the December 18 feature cutoff and December 21 entry. A local digest checks integrity but cannot independently attest to creation time. Among six planned windows, no two short return intervals overlap. Five pairs of longer intervals overlap. Even the short intervals share assets. For the first window, we scheduled the two-session exit for December 23 and the five-session exit for December 29. Neither outcome was available at this audit.
 
 \section{Does the choice of candidates matter?}
 \label{app:choice-set}
@@ -50,3 +50,6 @@ In a second experiment we independently shuffled the initial letter assignment (
 
 % Source: checks_dec21/portfolio_check.py
 For each basket we compared the two rounds at identical settings (16 pairs), changing only slot order (48 pairs) or changing only letters (48 pairs). We averaged agreement among valid pairs equally across baskets. Claude returned 14 invalid choices in 320 calls. Counting every affected pair as a mismatch or a match bounded its three rates at 76.25--83.75\%, 52.29--61.04\% and 52.08--60.42\%, respectively. Gemini returned 320 valid choices and chose A 186 times, compared with 80 under uniform choice. For each evaluator, the most frequent valid choice repeated across rounds in all ten baskets. No basket had a tie. Pairs reuse calls, and all ten baskets share one date.
+
+% Source: checks_dec21/portfolio_check.py and balanced.json
+We omitted one basket at a time and subtracted agreement after a change from agreement at fixed settings. For Claude the gap ranged from 23.2 to 28.6 percentage points after moving allocations and from 23.1 to 28.6 after relabeling them. For Gemini the ranges were 38.4 to 41.7 and 68.1 to 72.7 points, respectively. These ranges describe sensitivity to basket selection within one market snapshot.

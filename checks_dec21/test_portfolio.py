@@ -40,3 +40,54 @@ class Study(unittest.TestCase):
     def test_bad_input(self):
         with self.assertRaises(ValueError):
             p.compare(self.rows[1:])
+
+
+class GuardTests(unittest.TestCase):
+    def test_guards(self):
+        rows = json.loads(Path(__file__).with_name("balanced.json").read_text())
+        for field, val in [
+            ("pick", 4),
+            ("labels", list("ABCA")),
+            ("order", [3, 3, 2, 1]),
+        ]:
+            with self.assertRaises(ValueError):
+                p.compare([dict(rows[0], **{field: val})] + rows[1:])
+        with self.assertRaises(ValueError):
+            p.compare([dict(r, pick=None) for r in rows])
+
+    def test_rotation_invariance(self):
+        rows = json.loads(Path(__file__).with_name("balanced.json").read_text())
+        for judge, metrics in p.compare(rows).items():
+            for index, key in [("pos", "position"), ("letter", "letter")]:
+                gaps = []
+                for basket in range(10):
+                    sub = [
+                        r
+                        for r in rows
+                        if r["basket"] == basket
+                        and r["judge"] == judge
+                        and r["pick"] is not None
+                    ]
+                    pairs = [
+                        (a, b)
+                        for a in sub
+                        for b in sub
+                        if a["rep"] == 0
+                        and b["rep"] == 1
+                        and a["letter" if index == "pos" else "pos"]
+                        == b["letter" if index == "pos" else "pos"]
+                    ]
+                    eq, change = [
+                        p.mean(
+                            a["pick"] == b["pick"]
+                            for a, b in pairs
+                            if (a[index] == b[index]) == same
+                        )
+                        for same in (True, False)
+                    ]
+                    gaps.append(eq - change)
+                loo = [100 * (sum(gaps) - x) / 9 for x in gaps]
+                self.assertEqual(
+                    [round(min(loo), 2), round(max(loo), 2)],
+                    metrics["leave_one_out_gap"][key],
+                )
